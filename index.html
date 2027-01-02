@@ -31,7 +31,7 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
 </style></head><body>
 <div class="top"><span>欢迎访问成祥高中官方网站</span><span id="today">校园信息服务平台</span></div>
 <header class="hero"><div class="brand"><div class="seal">成</div><div><h1 id="schoolTitle">成祥高中</h1><p>CHENGXIANG HIGH SCHOOL · 求真 求实 求新</p></div></div></header>
-<nav class="nav"><div class="navin"><a href="#home">首页</a><a href="#news">校园新闻</a><a href="#notice">通知公告</a><a href="#alumni">校友系统</a><a href="#messages">聊天记录</a><a href="#archive">学生档案</a><a href="#room">内部资料</a><button class="exitbtn" onclick="exitSchool()">退出校园网</button></div></nav>
+<nav class="nav"><div class="navin"><a href="#home">首页</a><a href="#news">校园新闻</a><a href="#notice">通知公告</a><a href="#alumni">校友系统</a><a href="#archive">学生档案</a><a href="#room">内部资料</a><button class="exitbtn" onclick="exitSchool()">退出校园网</button></div></nav>
 <main class="wrap" id="home"><div class="notice">温馨提示：为保障校友信息安全，部分历史资料仅向校内人员开放。</div><div class="layout"><section>
 <div class="panel"><div class="pt">学校简介 <span class="muted">ABOUT US</span></div><div class="body">成祥高中创办于上世纪九十年代，是一所注重全面发展、坚持立德树人的普通高级中学。学校秉承“求真、求实、求新”的校训，记录每一位成祥学子的成长。</div></div>
 <div class="panel" id="news"><div class="pt">校园新闻 <span class="muted">CAMPUS NEWS</span></div><div class="body">
@@ -41,22 +41,9 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
 <div class="news"><span class="date">2016-06-20</span><button onclick="story(3)">关于毕业合影底片的领取通知</button></div>
 <div id="story" class="result hidden"></div></div></div>
 <div class="panel" id="notice"><div class="pt">通知公告 <span class="muted">NOTICE</span></div><div class="body"><p>关于校友档案系统维护的通知</p><p class="muted">旧档案数据正在整理，部分记录可能存在显示异常。如发现问题，请联系档案室。</p><button class="btn" onclick="clue('notice')">查看原始公告记录 →</button><div id="noticeResult" class="result hidden"></div></div></div>
-<div class="panel" id="messages"><div class="pt">校内即时通讯 · 历史消息 <span class="muted">INTERNAL CHAT ARCHIVE</span></div><div class="body">
-<p class="muted">数据来源：旧教学楼局域网备份。以下为2016届高三（7）班群聊节选。</p>
-<div class="logline"><span class="logtime">2016/06/16 21:07</span><b>林晓雨：</b>毕业照明天补拍，大家别迟到。</div>
-<div class="logline"><span class="logtime">2016/06/16 21:08</span><b>赵凯：</b>不是今天已经拍过了吗？怎么还要拍？</div>
-<div class="logline"><span class="logtime">2016/06/16 21:09</span><b>林晓雨：</b>老师说照片里人数不对。</div>
-<div class="logline"><span class="logtime">2016/06/16 21:10</span><b>陈默：</b>我一直都在啊。你们为什么不记得我？</div>
-<div class="logline"><span class="logtime">2016/06/16 21:11</span><b>赵凯：</b>谁把这个人拉进群的？</div>
-<div class="logline"><span class="logtime">2016/06/16 21:12</span><b>班主任：</b>所有人停止讨论。明天照常上课。</div>
-<div class="logline"><span class="logtime">2016/06/17 00:07</span><b>未知号码：</b>别数椅子。数窗户。</div>
-<div class="logline"><span class="logtime">2016/06/17 00:08</span><b>系统：</b><span class="redacted">该消息已被管理员撤回</span></div>
-<div class="logline"><span class="logtime">2027/01/01 23:17</span><b>未知号码：</b>你终于上线了。还记得我们的暗号吗？</div>
-<div class="result">档案备注：群聊备份校验失败。缺失消息可能通过关键词恢复。</div>
-<label for="chatKey">恢复被撤回的消息（提示：班级旧暗号，四位数字）</label><input class="field" id="chatKey" placeholder="输入四位数字"><button class="action" onclick="recoverChat()">恢复聊天记录</button><div id="recoveredChat" class="result hidden"></div>
-</div></div><div class="panel" id="alumni"><div class="pt">校友系统 <span class="muted">ALUMNI LOGIN</span></div><div class="body"><label>毕业年份</label><input class="field" id="year" value="2016"><label>姓名</label><input class="field" id="name" placeholder="请输入姓名"><button class="action" onclick="login()">登录校友系统</button><div id="chatbox" class="hidden"><div class="chat" id="chat"></div><input class="field" id="msg" placeholder="输入消息…" onkeydown="if(event.key==='Enter')send()"><button class="action" onclick="send()">发送</button></div><div id="loginResult" class="result hidden"></div></div></div>
+<div class="panel" id="alumni"><div class="pt">校友系统 <span class="muted">ALUMNI LOGIN</span></div><div class="body"><label>毕业年份</label><input class="field" id="year" value="2016"><label>姓名</label><input class="field" id="name" placeholder="请输入姓名"><button class="action" onclick="login()">登录校友系统</button><div id="loginResult" class="result hidden"></div></div></div>
 </section><aside>
-<div class="panel"><div class="pt">校园服务</div><div class="body quick"><button onclick="document.querySelector('#alumni').scrollIntoView()">校友登录</button><button onclick="document.querySelector('#messages').scrollIntoView()">聊天记录</button><button onclick="document.querySelector('#archive').scrollIntoView()">档案查询</button><button onclick="document.querySelector('#news').scrollIntoView()">校园新闻</button><button onclick="document.querySelector('#room').scrollIntoView()">内部资料室</button></div></div>
+<div class="panel"><div class="pt">校园服务</div><div class="body quick"><button onclick="document.querySelector('#alumni').scrollIntoView()">校友登录</button><button onclick="document.querySelector('#archive').scrollIntoView()">档案查询</button><button onclick="document.querySelector('#news').scrollIntoView()">校园新闻</button><button onclick="document.querySelector('#room').scrollIntoView()">内部资料室</button></div></div>
 <div class="panel" id="archive"><div class="pt">学生档案查询</div><div class="body"><input class="field" id="search" placeholder="姓名 / 学号"><button class="action" onclick="lookup()">查询档案</button><div id="archiveResult" class="result">请输入查询条件。</div></div></div>
 <div class="panel" id="room"><div class="pt">内部资料室 <span class="muted">STAFF ONLY</span></div><div class="body"><p class="muted">请输入内部资料访问编号。</p><input class="field" id="code" placeholder="访问编号"><button class="action" onclick="unlock()">验证身份</button><div id="roomResult" class="result hidden"></div></div></div>
 <div class="panel"><div class="pt">联系我们</div><div class="body muted">学校办公室：工作日 08:00—17:00<br>地址：成祥市育才路 18 号<br>邮编：000000</div></div>
@@ -91,10 +78,7 @@ function advance(n){stage=Math.max(stage,n);localStorage.cxStage=stage;render()}
 function addClue(s){if(!clues.includes(s)){clues.push(s);localStorage.cxClues=JSON.stringify(clues)}if(clues.length>=2)advance(1);if(clues.length>=4)advance(2)}
 function clue(){ $('noticeResult').classList.remove('hidden');$('noticeResult').textContent='原始公告（2016年6月）：高三（7）班毕业合影已归档。纸质点名册记录：应到 42 人，实到 42 人。照片背面标注：共 43 人。';addClue('公告记录')}
 function story(i){let a=['学校提醒全体师生注意冬季用电安全。','校友返校日将开放教学楼及校史展厅。','2016届毕业典礼于礼堂举行。所有班级均已完成合影归档。','请2016届高三（7）班同学领取毕业照。底片共43人。名单人数：42人。'];$('story').classList.remove('hidden');$('story').textContent=a[i];if(i>=2)addClue('毕业新闻')}
-function login(){if($('year').value.trim()!=='2016'){$('loginResult').classList.remove('hidden');$('loginResult').textContent='未找到该届校友记录。';return}let n=$('name').value.trim();if(!n){$('loginResult').classList.remove('hidden');$('loginResult').textContent='请输入姓名。';return}$('loginResult').classList.add('hidden');$('chatbox').classList.remove('hidden');$('chat').innerHTML='';say('系统','校友身份验证通过。正在连接2016届校友留言板……');say('林晓雨','你也是高三（7）班的吗？最近有人又在问那张毕业照。');if(/陈默|陈同学/.test(n)){say('林晓雨','……你怎么会知道这个名字？他明明就在照片里。你当年不是坐他旁边吗？');addClue('陈默的名字')} }
-function say(w,t,me=false){let d=document.createElement('div');d.className='bubble'+(me?' me':'');d.textContent=(me?'我':w)+'：'+t;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight}
-function send(){let t=$('msg').value.trim();if(!t)return;$('msg').value='';say('',t,true);let r='';if(/陈默|20160742/.test(t)){r='林晓雨：别再查陈默了。档案上写着已注销，可我昨天还看见他坐在最后一排。';addClue('陈默线索')}else if(/老师|周老师|点名/.test(t)){r='周老师：点名册已经封存。不要去档案室找第43页。';addClue('老师的警告')}else if(/照片|毕业照|43/.test(t)){r='林晓雨：冲洗出来一共43张脸。可我们班只有42个人。你看见最边上的那个人了吗？';addClue('照片异常')}else if(/那天|晚自习|教室/.test(t)){r='未知校友：最后一节晚自习后，教室里还有人在等你。你为什么没回来？';addClue('晚自习记录')}else{r='未知校友：这件事不要再提了。你真的不记得那天发生什么了吗？'}setTimeout(()=>say('校友',r),250)}
-function recoverChat(){let k=$('chatKey').value.trim();$('recoveredChat').classList.remove('hidden');if(k==='0707'){$('recoveredChat').textContent='【恢复成功｜2016/06/17 00:07】\n陈默：如果明天照片里还是多一个人，就不要来学校找我。\n林晓雨：可是你现在就在我身后。\n陈默：不。你身后的是我。\n\n附件名：IMG_0617_43.jpg\n备注：照片拍摄者——你（学号尾号：0742）。';addClue('恢复群聊暗号');advance(2)}else $('recoveredChat').textContent='暗号错误。提示：旧教学楼的门牌号后四位？';}
+function login(){if($('year').value.trim()!=='2016'){$('loginResult').classList.remove('hidden');$('loginResult').textContent='未找到该届校友记录。';return}let n=$('name').value.trim();if(!n){$('loginResult').classList.remove('hidden');$('loginResult').textContent='请输入姓名。';return}$('loginResult').classList.remove('hidden');$('loginResult').textContent='校友身份验证通过。档案已载入。';if(/陈默|陈同学/.test(n))addClue('陈默的名字');}
 function lookup(){let q=$('search').value.trim();if(!q)return;$('archiveResult').textContent='未找到匹配记录。';if(/陈|20160742/.test(q)){$('archiveResult').textContent='姓名：陈默\n学号：20160742\n班级：高三（7）班\n档案状态：已注销 / 重新归档\n最后修改：2027-01-01 23:17\n照片采集日期：2027-01-01';addClue('陈默档案')}}
 function unlock(){let c=$('code').value.trim();$('roomResult').classList.remove('hidden');if(['20160742','0707','2016'].includes(c)){$('roomResult').textContent='【高三（7）班点名记录】\n应到：42\n实到：42\n毕业合影：43\n班主任手写批注：第43个座位不要再擦了。他每天都回来。';addClue('内部点名册');advance(2)}else $('roomResult').textContent='访问编号错误。'}
 
