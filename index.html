@@ -52,6 +52,7 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
 .portalFooter{text-align:center;color:#8b98a4;font-size:11px;padding:18px}.portalSection{display:none}.portalSection.active{display:block}.portalExit{border:1px solid #a9b8c5;background:#fff;color:#36536c;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
 @media(max-width:720px){.portalGrid{grid-template-columns:1fr}.portalBrand h1{font-size:18px}.portalTiles{grid-template-columns:repeat(2,minmax(0,1fr))}.portalWrap{margin:12px auto}}
 
+.attendanceGlitch{position:fixed;inset:0;z-index:100000;background:#030609;color:#e7edf2;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:700 clamp(22px,6vw,38px)/1.9 monospace;overflow:hidden;animation:attendanceFlicker .09s steps(2,end) infinite}.attendanceGlitch:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff12 0 1px,transparent 1px 4px);mix-blend-mode:screen}.attendanceGlitchText{position:relative;text-shadow:3px 0 #a00,-3px 0 #08a;animation:attendanceJitter .13s infinite alternate}.attendanceGlitchText span{display:block;letter-spacing:3px}@keyframes attendanceFlicker{0%,100%{opacity:1;filter:contrast(1.4)}50%{opacity:.72;filter:invert(.18) contrast(2)}}@keyframes attendanceJitter{from{transform:translate(-2px,1px) skewX(-2deg)}to{transform:translate(3px,-1px) skewX(2deg)}}
 .passwordBlob{border:0;border-radius:50%;padding:2px 9px;background:#171717;color:#080808;letter-spacing:2px;cursor:pointer}.archiveGlitch{position:fixed;inset:0;z-index:99999;background:#050505;color:#eee;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:20px monospace;animation:flash .12s steps(2) infinite}.glitchFace{width:180px;height:210px;border-radius:48%;background:#171717;box-shadow:0 0 45px #900;position:relative;animation:jolt .16s infinite alternate}.glitchEyes{padding-top:65px;font-size:28px}.glitchMouth{margin:35px auto;width:65px;height:30px;border-radius:50%;background:#050505;border:2px solid #900}.glitchText{margin-top:25px;line-height:2;text-shadow:2px 0 #a00,-2px 0 #06a}@keyframes flash{50%{filter:contrast(2) invert(.1)}}@keyframes jolt{to{transform:translateX(6px) skewX(4deg)}}</style></head><body>
 <div class="top"><span>欢迎访问成祥高中官方网站</span><span id="today">校园信息服务平台</span></div>
 <header class="hero"><div class="brand"><div class="seal">成</div><div><h1 id="schoolTitle">成祥高中</h1><p>CHENGXIANG HIGH SCHOOL · 求真 求实 求新</p></div></div></header>
@@ -198,7 +199,31 @@ function closeChatApp(){$('chatApp').classList.add('hidden');}
 function openRecoveredNote(){$('notePopup').classList.remove('hidden');}
 function sendDesktopChat(){let input=$('desktopChatInput'),t=input.value.trim();if(!t)return;input.value='';let box=$('desktopChatMessages');let me=document.createElement('div');me.className='chatmsg me';me.innerHTML='<span class="chatstamp">我 · 刚刚</span>';me.appendChild(document.createTextNode(t));box.appendChild(me);let reply='未知号码：别在这里打出那个名字。去看备忘录里的时间。';if(/0707|00:07/.test(t)){reply='未知号码：你还记得。旧教学楼的门牌号是0707。那晚最后一个离开教室的人，是你。';addClue('桌面聊天暗号')}else if(/陈默|20160742/.test(t)){reply='陈默：终于肯来找我了。你退出网站的时候，有没有回头看？';addClue('桌面发现陈默')}else if(/照片|43|窗户/.test(t)){reply='林晓雨：别数人头。那张照片里有一扇窗户是开着的，可拍照那天，所有窗户都锁了。';addClue('窗户线索')}setTimeout(()=>{let d=document.createElement('div');d.className='chatmsg';let stamp=document.createElement('span');stamp.className='chatstamp';stamp.textContent='未知号码 · 刚刚';d.appendChild(stamp);d.appendChild(document.createTextNode(reply));box.appendChild(d);box.scrollTop=box.scrollHeight;},350);box.scrollTop=box.scrollHeight;}
 
-function portalTab(key,btn){document.querySelectorAll('.portalSection').forEach(x=>x.classList.remove('active'));let target=$('p-'+key);if(target)target.classList.add('active');document.querySelectorAll('#portalNav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else{let b=[...document.querySelectorAll('#portalNav button')].find(x=>x.getAttribute('onclick')&&x.getAttribute('onclick').includes("'"+key+"'"));if(b)b.classList.add('active');}}
+function portalTab(key,btn){
+ if(key==='attendance'&&window.campusLoggedAccount==='陈默2016'){triggerChenmoAttendanceGlitch();return;}
+ document.querySelectorAll('.portalSection').forEach(x=>x.classList.remove('active'));
+ let target=$('p-'+key);if(target)target.classList.add('active');
+ document.querySelectorAll('#portalNav button').forEach(x=>x.classList.remove('active'));
+ if(btn)btn.classList.add('active');else{let b=[...document.querySelectorAll('#portalNav button')].find(x=>x.getAttribute('onclick')&&x.getAttribute('onclick').includes("'"+key+"'"));if(b)b.classList.add('active');}
+}
+function triggerChenmoAttendanceGlitch(){
+ if(document.getElementById('attendanceGlitch'))return;
+ const layer=document.createElement('div');
+ layer.id='attendanceGlitch';layer.className='attendanceGlitch';
+ layer.innerHTML='<div class="attendanceGlitchText"><span>有不要查了</span><span>你离不开</span><span>有不要查了　你离不开</span><span>有不要查了　有不要查了</span><span>你离不开　你离不开</span></div>';
+ document.body.appendChild(layer);
+ window.setTimeout(()=>{
+  layer.remove();
+  $('studentPortal').classList.add('hidden');
+  $('campusLogin').classList.remove('hidden');
+  $('campusLoginError').textContent='连接已中断，请重新登录。';
+  $('campusAccount').value='陈默2016';
+  $('campusPassword').value='';
+  window.campusLoggedAccount='';
+  window.campusLoginPending=false;
+  window.scrollTo(0,0);
+ },4800);
+}
 function showStudentPortal(){document.querySelectorAll('body > .top,body > .hero,body > .nav,body > main,body > footer,#fakeDesktop,#chatApp,#campusLogin').forEach(x=>x.classList.add('hidden'));$('studentPortal').classList.remove('hidden');let who=window.campusLoggedAccount||'程宗玉2016';$('portalUserName').textContent=who;$('portalGreeting').textContent=who==='陈默2016'?'欢迎回来。你的座位一直为你保留。':'欢迎 '+who+' 登录，今天也请按时完成学习任务。';$('recordName').textContent=who.replace(/2016$/,'');let sid=who==='林晓雨2016'?'20160618':who==='陈默2016'?'20160742':'20160716';$('portalMiniProfile').innerHTML='学号：'+sid+'<br>班级：高三（7）班<br>学籍状态：'+(who==='陈默2016'?'档案状态异常':'在籍');portalTab('overview');}
 function leaveStudentPortal(){$('studentPortal').classList.add('hidden');window.campusLoggedAccount='';document.querySelectorAll('body > .top,body > .hero,body > .nav,body > main,body > footer').forEach(x=>x.classList.remove('hidden'));window.scrollTo(0,0);}
 function queryGrades(){let exam=$('gradeExam').value;$('gradeResult').classList.remove('hidden');$('gradeResult').innerHTML='<b>'+exam+'</b><br>姓名：'+(window.campusLoggedAccount||'程宗玉2016').replace(/2016$/,'')+'　班级：高三（7）班<br><br>语文　112　数学　126　英语　119<br>物理　84　化学　87　生物　89<br><b>总分：617　班级排名：08</b><br><span class="portalMuted">成绩数据为剧情模拟数据。</span><br><br><span style="color:#9a6666">附注：学号 20160742 的成绩记录仍在本批次中。</span>';addClue('学生成绩查询');}
