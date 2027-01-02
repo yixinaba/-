@@ -7,6 +7,13 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
 @media(max-width:700px){.layout{grid-template-columns:1fr}.brand h1{font-size:21px}.wrap{padding:16px 12px}.nav a{padding:11px 13px}}
 
 .exitbtn{margin:6px 8px 6px auto;padding:5px 13px;border:1px solid #ffffff80;border-radius:3px;background:#ffffff18;color:#fff;white-space:nowrap;cursor:pointer;font:inherit;font-size:12px}
+#campusLogin{position:fixed;inset:0;z-index:120;background:radial-gradient(circle at 50% 35%,#203b54,#0b1520 72%);color:#e8f0f7;display:flex;align-items:center;justify-content:center;padding:20px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.campusLoginCard{width:min(420px,100%);border:1px solid #7890a455;background:#101d2beF;box-shadow:0 22px 80px #0009;border-radius:10px;padding:28px}
+.campusLoginBrand{text-align:center;margin-bottom:24px}.campusLoginSeal{width:54px;height:54px;border:1px solid #9eb5ca;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;font-size:23px;color:#dce9f5}
+.campusLoginBrand h2{font-size:19px;letter-spacing:3px;margin:0}.campusLoginBrand p{font-size:11px;color:#93a9bd;letter-spacing:2px;margin:5px 0}
+.campusLoginCard label{display:block;color:#b9c9d8;font-size:12px;margin-top:12px}.campusLoginCard input{width:100%;padding:12px;margin-top:6px;border:1px solid #40566b;background:#0b1520;color:#edf5fc;border-radius:5px;font:inherit;outline:none}.campusLoginCard input:focus{border-color:#8eabc5}
+.campusLoginSubmit{width:100%;margin-top:20px;padding:12px;border:0;border-radius:5px;background:#315b83;color:white;font:inherit;cursor:pointer}.campusLoginSubmit:hover{background:#426f99}
+.campusLoginFoot{font-size:11px;color:#71879b;text-align:center;margin-top:18px}.campusLoginError{font-size:12px;color:#e2a5a5;min-height:20px;margin-top:10px}
 #fakeDesktop{position:fixed;inset:0;z-index:99;background:linear-gradient(145deg,#162b40,#0b1420 65%,#23374b);color:#eef5fb;padding:20px;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
 .desktopbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c8d7e5;border-bottom:1px solid #ffffff25;padding-bottom:12px}
 .desktopicons{display:flex;gap:22px;flex-wrap:wrap;padding:30px 8px;align-content:flex-start}
@@ -32,7 +39,7 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
 </style></head><body>
 <div class="top"><span>欢迎访问成祥高中官方网站</span><span id="today">校园信息服务平台</span></div>
 <header class="hero"><div class="brand"><div class="seal">成</div><div><h1 id="schoolTitle">成祥高中</h1><p>CHENGXIANG HIGH SCHOOL · 求真 求实 求新</p></div></div></header>
-<nav class="nav"><div class="navin"><a href="#home">首页</a><a href="#news">校园新闻</a><a href="#notice">通知公告</a><a href="#alumni">校友系统</a><a href="#archive">学生档案</a><a href="#room">内部资料</a><button class="exitbtn" onclick="exitSchool()">退出校园网</button></div></nav>
+<nav class="nav"><div class="navin"><a href="#home">首页</a><a href="#news">校园新闻</a><a href="#notice">通知公告</a><a href="#alumni">校友系统</a><a href="#archive">学生档案</a><a href="#room">内部资料</a><button class="exitbtn" onclick="openCampusLogin()">校园网登录</button><button class="exitbtn" onclick="exitSchool()">退出校园网</button></div></nav>
 <main class="wrap" id="home"><div class="notice">温馨提示：为保障校友信息安全，部分历史资料仅向校内人员开放。</div><div class="layout"><section>
 <div class="panel"><div class="pt">学校简介 <span class="muted">ABOUT US</span></div><div class="body">成祥高中创办于上世纪九十年代，是一所注重全面发展、坚持立德树人的普通高级中学。学校秉承“求真、求实、求新”的校训，记录每一位成祥学子的成长。</div></div>
 <div class="panel" id="news"><div class="pt">校园新闻 <span class="muted">CAMPUS NEWS</span></div><div class="body">
@@ -50,6 +57,18 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
 <div class="panel"><div class="pt">联系我们</div><div class="body muted">学校办公室：工作日 08:00—17:00<br>地址：成祥市育才路 18 号<br>邮编：000000</div></div>
 </aside></div></main>
 
+<section id="campusLogin" class="hidden" aria-label="校园网统一身份认证">
+ <div class="campusLoginCard">
+  <div class="campusLoginBrand"><div class="campusLoginSeal">成</div><h2>成祥高中校园网</h2><p>INTERNAL NETWORK · IDENTITY AUTH</p></div>
+  <form onsubmit="submitCampusLogin(event)">
+   <label for="campusAccount">校园账号 / 学号</label><input id="campusAccount" autocomplete="username" placeholder="请输入校园账号或学号">
+   <label for="campusPassword">登录密码</label><input id="campusPassword" type="password" autocomplete="current-password" placeholder="请输入登录密码">
+   <button class="campusLoginSubmit" type="submit">登录校园网</button>
+   <div id="campusLoginError" class="campusLoginError" aria-live="polite"></div>
+  </form>
+  <div class="campusLoginFoot">内部网络 · 仅限授权用户访问<br>系统版本 CX-NET 3.2.16</div>
+ </div>
+</section>
 <div id="fakeDesktop" class="hidden">
  <div class="desktopbar"><span>成祥高中 · 本地设备</span><span id="desktopClock">离线模式</span><button class="exitbtn" onclick="returnSchool()">返回校园网</button></div>
  <div class="desktopicons">
@@ -83,6 +102,9 @@ function login(){if($('year').value.trim()!=='2016'){$('loginResult').classList.
 function lookup(){let q=$('search').value.trim();if(!q)return;$('archiveResult').textContent='未找到匹配记录。';if(/陈|20160742/.test(q)){$('archiveResult').textContent='姓名：陈默\n学号：20160742\n班级：高三（7）班\n档案状态：已注销 / 重新归档\n最后修改：2027-01-01 23:17\n照片采集日期：2027-01-01';addClue('陈默档案')}}
 function unlock(){let c=$('code').value.trim();$('roomResult').classList.remove('hidden');if(['20160742','0707','2016'].includes(c)){$('roomResult').textContent='【高三（7）班点名记录】\n应到：42\n实到：42\n毕业合影：43\n班主任手写批注：第43个座位不要再擦了。他每天都回来。';addClue('内部点名册');advance(2)}else $('roomResult').textContent='访问编号错误。'}
 
+function openCampusLogin(){$('campusLogin').classList.remove('hidden');$('campusLoginError').textContent='';}
+function closeCampusLogin(){$('campusLogin').classList.add('hidden');}
+function submitCampusLogin(e){e.preventDefault();let account=$('campusAccount').value.trim(),password=$('campusPassword').value;if(!account||!password){$('campusLoginError').textContent='请输入校园账号和密码。';return;}if(account==='20160742'||account==='陈默'){advance(1);$('campusLoginError').textContent='身份记录已匹配。正在连接旧校内网络…';}else{$('campusLoginError').textContent='账号验证通过。正在连接校园网…';}setTimeout(()=>{closeCampusLogin();exitSchool();},650);}
 function exitSchool(){document.querySelector('main').classList.add('hidden');document.querySelector('.hero').classList.add('hidden');document.querySelector('.top').classList.add('hidden');document.querySelector('.nav').classList.add('hidden');document.querySelector('.foot').classList.add('hidden');$('fakeDesktop').classList.remove('hidden');}
 function returnSchool(){$('chatApp').classList.add('hidden');$('notePopup').classList.add('hidden');$('fakeDesktop').classList.add('hidden');document.querySelector('main').classList.remove('hidden');document.querySelector('.hero').classList.remove('hidden');document.querySelector('.top').classList.remove('hidden');document.querySelector('.nav').classList.remove('hidden');document.querySelector('.foot').classList.remove('hidden');}
 
