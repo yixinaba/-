@@ -9,6 +9,9 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
 .exitbtn{margin:6px 8px 6px auto;padding:5px 13px;border:1px solid #ffffff80;border-radius:3px;background:#ffffff18;color:#fff;white-space:nowrap;cursor:pointer;font:inherit;font-size:12px}
 #campusLogin{position:fixed;inset:0;z-index:120;background:radial-gradient(circle at 50% 35%,#203b54,#0b1520 72%);color:#e8f0f7;display:flex;align-items:center;justify-content:center;padding:20px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
 .campusLoginCard{width:min(420px,100%);border:1px solid #7890a455;background:#101d2beF;box-shadow:0 22px 80px #0009;border-radius:10px;padding:28px}
+.campusLoginActions{display:flex;justify-content:flex-start;margin:-10px 0 14px}
+.campusLoginExit{border:1px solid #60778c;background:transparent;color:#c5d3df;border-radius:4px;padding:6px 11px;font:inherit;font-size:12px;cursor:pointer}
+.campusLoginExit:hover{background:#ffffff12;border-color:#9eb5ca;color:#fff}
 .campusLoginBrand{text-align:center;margin-bottom:24px}.campusLoginSeal{width:54px;height:54px;border:1px solid #9eb5ca;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;font-size:23px;color:#dce9f5}
 .campusLoginBrand h2{font-size:19px;letter-spacing:3px;margin:0}.campusLoginBrand p{font-size:11px;color:#93a9bd;letter-spacing:2px;margin:5px 0}
 .campusLoginCard label{display:block;color:#b9c9d8;font-size:12px;margin-top:12px}.campusLoginCard input{width:100%;padding:12px;margin-top:6px;border:1px solid #40566b;background:#0b1520;color:#edf5fc;border-radius:5px;font:inherit;outline:none}.campusLoginCard input:focus{border-color:#8eabc5}
@@ -95,6 +98,7 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
 
 <section id="campusLogin" class="hidden" aria-label="校园网统一身份认证">
  <div class="campusLoginCard">
+  <div class="campusLoginActions"><button class="campusLoginExit" type="button" onclick="cancelCampusLogin()">← 退出登录</button></div>
   <div class="campusLoginBrand"><div class="campusLoginSeal">成</div><h2>成祥高中校园网</h2><p>INTERNAL NETWORK · IDENTITY AUTH</p></div>
   <form onsubmit="submitCampusLogin(event)">
    <label for="campusAccount">校园账号 / 学号</label><input id="campusAccount" autocomplete="username" placeholder="请输入校园账号或学号">
@@ -173,6 +177,15 @@ function unlock(){let c=$('code').value.trim();$('roomResult').classList.remove(
 
 function openCampusLogin(){$('campusLogin').classList.remove('hidden');$('campusLoginError').textContent='';}
 function closeCampusLogin(){$('campusLogin').classList.add('hidden');}
+function cancelCampusLogin(){
+ closeCampusLogin();
+ $('campusAccount').value='';
+ $('campusPassword').value='';
+ $('campusLoginError').textContent='';
+ window.campusLoginPending=false;
+ window.campusLoggedAccount='';
+ window.scrollTo(0,0);
+}
 function submitCampusLogin(e){
  if(e)e.preventDefault();
  const clean=v=>String(v||'').normalize('NFKC').replace(/[\s\u200B-\u200D\uFEFF]/g,'');
