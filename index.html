@@ -87,6 +87,17 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
 .teacherMain{display:flex;flex-direction:column;min-width:0;min-height:0}.teacherMainHead{padding:14px 20px;background:#f8f9f9;border-bottom:1px solid #d8dfe3;display:flex;justify-content:space-between;align-items:center}.teacherMainHead>div{display:flex;flex-direction:column}.teacherMainHead b{font-size:15px}.teacherMainHead small{font-size:10px;color:#89949c}.teacherOnline{font-size:10px;color:#758c7d}.teacherPanelContent{padding:18px 20px;overflow:auto;flex:1}.teacherMessage{max-width:820px;background:#fff;border:1px solid #dce2e5;padding:12px 14px;margin:10px 0;border-radius:3px;font-size:13px;line-height:1.8}.teacherMessage b{display:block;color:#526879;font-size:11px;margin-bottom:3px}.teacherMessage.alert{border-left:3px solid #a56c63;background:#fbf7f5}.teacherDoc{max-width:850px;background:#fdfcf8;border:1px solid #d8d3c8;padding:20px;margin:8px 0 16px;box-shadow:0 3px 12px #2537460b}.teacherDoc h3{font-size:16px;margin:0 0 12px;color:#344b5b}.teacherDoc p{font-size:13px;line-height:2;margin:7px 0}.teacherDoc .redacted{background:#20272d;color:#20272d;padding:0 18px;user-select:none}.teacherChoices{display:grid;gap:10px;max-width:760px;margin-top:18px}.teacherChoice{padding:13px 14px;text-align:left;background:#f8f9f8;border:1px solid #cbd4d9;color:#293d4b;font:inherit;font-size:13px}.teacherChoice:hover{border-color:#6c8495;background:#fff}.teacherEndingResult{padding:18px;background:#17232c;color:#e5e9e9;line-height:2;margin-top:16px;max-width:760px;white-space:pre-line}.teacherFoot{padding:8px 20px;background:#e0e6e9;border-top:1px solid #cbd4d9;font-size:10px;color:#7c8991}
 @media(max-width:620px){.chatheadActions button{padding:6px 8px;font-size:11px}.teacherModeTop{padding:10px 12px}.teacherModeTop b{font-size:13px}.teacherModeRight{gap:6px;font-size:9px}.teacherModeRight button{padding:6px;font-size:10px}.teacherModeBody{grid-template-columns:112px minmax(0,1fr)}.teacherSide{padding:10px 6px}.teacherNav{font-size:11px;padding:10px 6px}.teacherProfile{font-size:10px}.teacherAvatar{width:38px;height:38px}.teacherPanelContent{padding:12px 10px}.teacherMainHead{padding:11px 12px}.teacherMessage,.teacherDoc{font-size:12px;padding:10px}.teacherLoginCard{padding:24px 18px}}
 
+
+#casebookToggle{position:fixed;right:14px;bottom:14px;z-index:98;border:1px solid #8ca1b4;background:#183b60;color:#fff;border-radius:24px;padding:10px 15px;box-shadow:0 5px 20px #0003;font:inherit;font-size:12px;cursor:pointer}
+#casebook{position:fixed;z-index:140;inset:0;background:#101a25b8;display:flex;align-items:center;justify-content:center;padding:16px}
+.casebookCard{width:min(560px,100%);max-height:82vh;overflow:auto;background:#f5f7f9;color:#293b4b;border-radius:10px;padding:20px;box-shadow:0 20px 70px #0008}
+.casebookHead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d5dee6;padding-bottom:12px;margin-bottom:14px}
+.casebookHead h2{font-size:18px;margin:0;color:#1d4263}.casebookHead button{border:0;background:#e3e9ef;padding:6px 11px;border-radius:5px}
+.casebookChapter{font-size:12px;color:#526d84;background:#e8eef3;padding:10px 12px;border-left:3px solid #587b99;margin:12px 0}
+.casebookTask{padding:10px 0;border-bottom:1px solid #e1e6eb;font-size:13px}.casebookTask b{display:block;margin-bottom:3px}.casebookTask small{color:#758494}
+.casebookClues{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.casebookClues span{font-size:11px;padding:4px 8px;border-radius:12px;background:#dcebe3;color:#315d45}
+#teacherMode.hidden,#teacherLoginModal.hidden{display:none!important}
+@media(max-width:560px){#casebookToggle{right:10px;bottom:10px;padding:9px 12px}.casebookCard{padding:15px}}
 </style></head><body>
 <div class="top"><span>欢迎访问成祥高中官方网站</span><span id="today">校园信息服务平台</span></div>
 <header class="hero"><div class="brand"><div class="seal">成</div><div><h1 id="schoolTitle">成祥高中</h1><p>CHENGXIANG HIGH SCHOOL · 求真 求实 求新</p></div></div></header>
@@ -148,6 +159,8 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
  <div class="teacherModeBody"><aside class="teacherSide"><div class="teacherProfile"><div class="teacherAvatar">师</div><b>高三（7）班班主任</b><small>教职工账号 · 2016届</small></div><button class="teacherNav active" onclick="teacherTab('staff')">教师工作群</button><button class="teacherNav" onclick="teacherTab('grade')">年级组内部群</button><button class="teacherNav" onclick="teacherTab('archive')">原始学生档案</button><button class="teacherNav" onclick="teacherTab('cctv')">监控记录</button><button class="teacherNav" onclick="teacherTab('mail')">未发送邮件</button><button class="teacherNav teacherFinalNav" onclick="teacherTab('ending')">最后的处理</button></aside>
   <main class="teacherMain"><div class="teacherMainHead"><div><b id="teacherPanelTitle">教师工作群</b><small>内部资料 · 请勿转发</small></div><span class="teacherOnline">● 内网在线</span></div><div id="teacherPanelContent" class="teacherPanelContent"></div><div class="teacherFoot">CX-STAFF 2.16.0618　|　部分历史记录无法删除</div></main></div>
 </div>
+<button id="casebookToggle" type="button" onclick="openCasebook()">调查记录 · <span id="casebookCount">0</span></button>
+<div id="casebook" class="hidden" role="dialog" aria-modal="true" aria-label="调查记录"><div class="casebookCard"><div class="casebookHead"><div><h2>成祥高中 · 调查记录</h2><small>个人缓存 / 自动保存</small></div><button onclick="closeCasebook()">关闭</button></div><div id="casebookBody"></div></div></div>
 <div id="notePopup" class="hidden" style="position:fixed;z-index:102;inset:20% 8%;background:#fff;color:#27384a;padding:22px;border-radius:10px;box-shadow:0 15px 60px #0009;max-height:60vh;overflow:auto"><button class="action" onclick="$('notePopup').classList.add('hidden')">关闭</button><h3>未读备忘录</h3><p>如果你已经看见这条备忘录，说明你找到了桌面。</p><p>暗号不是毕业年份，也不是学号。想想那条消息出现的时间。</p><hr><p><b>另一页（被折在背面）：</b></p><p>档案室交接日期：06/18。</p><p>那晚最后一条异常考勤：00:07。</p><p>旧教师系统把日期和时间连续写入临时口令，不要加符号。</p><p>—— 陈默</p></div>
 
 <section id="studentPortal" class="hidden">
@@ -184,15 +197,43 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
 <footer class="foot">成祥高中官方网站 · 本网站为虚构互动叙事作品，学校、人物及事件均为虚构。<br>© 成祥高中 CHENGXIANG HIGH SCHOOL</footer>
 <script>
 const $=id=>document.getElementById(id);let stage=Number(localStorage.cxStage||0),clues=JSON.parse(localStorage.cxClues||'[]'),visits=Number(localStorage.cxVisits||0)+1;localStorage.cxVisits=visits;
+const storyTracks={
+ public:['公告记录','毕业新闻','陈默档案','内部点名册'],
+ campus:['成绩记录','课表记录','考勤记录','内部档案复核通知','陈默学籍备注','论坛删除帖','通讯录异常'],
+ desktop:['班级群记录','陈默私聊记录','林晓雨私聊记录','未知号码记录','群相册照片','私密相册照片','未读备忘录'],
+ teacher:['教师线索·旧账号','教师线索·档案日期','教师线索·考勤时间']
+};
+function trackCount(k){return storyTracks[k].filter(x=>clues.includes(x)).length;}
+function syncStoryProgress(){
+ let next=0;
+ if(trackCount('public')>=2)next=1;
+ if(trackCount('campus')>=2)next=2;
+ if(trackCount('desktop')>=2)next=3;
+ if(trackCount('teacher')===3)next=4;
+ stage=next;localStorage.cxStage=stage;render();updateCasebook();
+}
+function updateCasebook(){
+ $('casebookCount').textContent=clues.length;
+ const tracks=[['官网线索','public','先查看官网公告、毕业新闻和学生档案。'],['学生内网','campus','登录学生校园网，交叉检查成绩、课表、考勤、学籍和论坛。'],['桌面聊天','desktop','退出校园网后查看聊天记录、相册与未读备忘录。'],['教师档案','teacher','拼出旧账号、档案交接日期和异常考勤时间。']];
+ const titles=['序章：一所普通的高中','第一章：名单上的差异','第二章：不存在的学生','第三章：那晚的最后一条消息','第四章：教师权限'];
+ let html='<div class="casebookChapter"><b>'+titles[stage]+'</b><br>线索会自动记录。你可以自由探索，不必按固定顺序操作。</div>';
+ tracks.forEach((t,i)=>{const n=trackCount(t[1]);html+='<div class="casebookTask"><b>'+(n?'✓ ':'○ ')+t[0]+'　'+n+'/'+storyTracks[t[1]].length+'</b><small>'+t[2]+'</small></div>';});
+ html+='<div class="casebookClues">'+clues.map(x=>'<span>✓ '+x+'</span>').join('')+'</div>';
+ const next=['先查看官网公告或2016届毕业新闻。','登录学生校园网，查阅成绩、课表、考勤和学籍记录。','退出校园网，进入本地桌面调查聊天、相册和备忘录。','继续搜集三段教师线索，教师身份入口会在条件满足后开放。','教师身份已解锁。先完整阅读教师资料，主线真相尚未揭晓。'];
+ html+='<div class="casebookChapter">当前线索：'+next[stage]+'</div>';$('casebookBody').innerHTML=html;
+}
+function openCasebook(){updateCasebook();$('casebook').classList.remove('hidden');}
+function closeCasebook(){$('casebook').classList.add('hidden');}
+
 function render(){document.body.classList.toggle('odd',stage===1);document.body.classList.toggle('deep',stage>=2);if(stage>=2)$('schoolTitle').textContent='欢迎回来，陈同学';$('today').textContent=stage>=2?'档案室在线 · 你终于回来了':'校园信息服务平台';}
 function advance(n){stage=Math.max(stage,n);localStorage.cxStage=stage;render()}
-function addClue(s){if(!clues.includes(s)){clues.push(s);localStorage.cxClues=JSON.stringify(clues)}if(clues.length>=2)advance(1);if(clues.length>=4)advance(2)}
+function addClue(s){if(!clues.includes(s)){clues.push(s);localStorage.cxClues=JSON.stringify(clues)}syncStoryProgress();}
 function clue(){ $('noticeResult').classList.remove('hidden');$('noticeResult').textContent='原始公告（2016年6月）：高三（7）班毕业合影已归档。纸质点名册记录：应到 42 人，实到 42 人。照片背面标注：共 43 人。';addClue('公告记录')}
 function story(i){let a=['学校提醒全体师生注意冬季用电安全。','校友返校日将开放教学楼及校史展厅。','2016届毕业典礼于礼堂举行。所有班级均已完成合影归档。','请2016届高三（7）班同学领取毕业照。底片共43人。名单人数：42人。'];$('story').classList.remove('hidden');$('story').textContent=a[i];if(i>=2)addClue('毕业新闻')}
 function login(){if($('year').value.trim()!=='2016'){$('loginResult').classList.remove('hidden');$('loginResult').textContent='未找到该届校友记录。';return}let n=$('name').value.trim();if(!n){$('loginResult').classList.remove('hidden');$('loginResult').textContent='请输入姓名。';return}$('loginResult').classList.remove('hidden');$('loginResult').textContent='校友身份验证通过。档案已载入。';if(/陈默|陈同学/.test(n))addClue('陈默的名字');}
 function triggerArchiveGlitch(){if(document.getElementById('archiveGlitch'))return;let o=document.createElement('div');o.id='archiveGlitch';o.className='archiveGlitch';o.innerHTML='<div class="glitchFace"><div class="glitchEyes">●　●</div><div class="glitchMouth"></div></div><div class="glitchText">档案不存在。<br>你刚才看见的不是密码。<br><small>请不要再查第 43 个人。</small></div>';document.body.appendChild(o);setTimeout(()=>o.remove(),1900);}
 function lookup(){let q=$('search').value.trim(),box=$('archiveResult');box.classList.remove('hidden');if(!q){box.textContent='请输入学生姓名或学号。';return;}if(/程宗玉|20160716/.test(q)){box.innerHTML='<b>学生档案查询结果</b><br>姓名：程宗玉<br>班级：高三（7）班<br>校园账号：程宗玉2016<br>登录密码：<button class="passwordBlob" onclick="triggerArchiveGlitch()">●●●●●●●●</button><div class="muted">密码字段异常，点击遮挡区域查看。</div>';return;}if(/林晓雨|20160618/.test(q)){box.innerHTML='<b>学生档案查询结果</b><br>姓名：林晓雨<br>班级：高三（7）班<br>校园账号：林晓雨2016<br>登录密码：20160618';return;}if(/陈默|20160742/.test(q)){box.innerHTML='<b>学生档案查询结果</b><br>姓名：陈默<br>学号：20160742<br>班级：高三（7）班<br>校园账号：陈默2016<br>登录密码：20160742<br>档案状态：已注销 / 重新归档<br><div class=\"muted\">最后修改：2027-01-01 23:17 · 照片采集日期：2027-01-01</div>';addClue('陈默档案');return;}box.textContent='未找到匹配记录。';}
-function unlock(){let c=$('code').value.trim();$('roomResult').classList.remove('hidden');if(['20160742','0707','2016'].includes(c)){$('roomResult').textContent='【高三（7）班点名记录】\n应到：42\n实到：42\n毕业合影：43\n班主任手写批注：第43个座位不要再擦了。他每天都回来。';addClue('内部点名册');advance(2)}else $('roomResult').textContent='访问编号错误。'}
+function unlock(){let c=$('code').value.trim();$('roomResult').classList.remove('hidden');if(['20160742','0707','2016'].includes(c)){$('roomResult').textContent='【高三（7）班点名记录】\n应到：42\n实到：42\n毕业合影：43\n班主任手写批注：第43个座位不要再擦了。他每天都回来。';addClue('内部点名册')}else $('roomResult').textContent='访问编号错误。'}
 
 function openCampusLogin(){$('campusLogin').classList.remove('hidden');$('campusLoginError').textContent='';}
 function closeCampusLogin(){$('campusLogin').classList.add('hidden');}
@@ -299,13 +340,13 @@ const desktopChatData={
   ['未知号码','2027/01/01 23:23','最后提醒你：不要替任何人补签。尤其不要替自己。']
  ]}
 };
-function switchDesktopChat(key){activeDesktopChat=key;let data=desktopChatData[key];$('activeChatTitle').textContent=data.title;document.querySelectorAll('.chatpeople .person').forEach((el,i)=>el.classList.toggle('active',['group','chenmo','xiaoyu','unknown'][i]===key));if(key==='group')addClue('教师线索·旧账号');showChatMessages();}
+function switchDesktopChat(key){activeDesktopChat=key;let data=desktopChatData[key];$('activeChatTitle').textContent=data.title;document.querySelectorAll('.chatpeople .person').forEach((el,i)=>el.classList.toggle('active',['group','chenmo','xiaoyu','unknown'][i]===key));const cc={group:['班级群记录','教师线索·旧账号'],chenmo:['陈默私聊记录'],xiaoyu:['林晓雨私聊记录'],unknown:['未知号码记录']};(cc[key]||[]).forEach(addClue);showChatMessages();}
 function showChatMessages(){$('chatAlbumView').classList.add('hidden');$('desktopChatMessages').classList.remove('hidden');$('chatAlbumView').innerHTML='';let box=$('desktopChatMessages');box.innerHTML='';desktopChatData[activeDesktopChat].messages.forEach(m=>{let d=document.createElement('div');d.className='chatmsg'+(m[0]==='我'?' me':'');let st=document.createElement('span');st.className='chatstamp';st.textContent=m[0]+' · '+m[1];d.appendChild(st);d.appendChild(document.createTextNode(m[2]));box.appendChild(d)});box.scrollTop=box.scrollHeight;}
-function openChatAlbum(){addClue('教师线索·档案日期');$('desktopChatMessages').classList.add('hidden');let a=$('chatAlbumView');a.classList.remove('hidden');let isPrivate=activeDesktopChat==='chenmo';let title=isPrivate?'陈默与你的私密相册':'高三（7）班 · 群相册';let cards=isPrivate?[['photo2','空教室','陈默 · 2016/06/16 23:51','照片里最后一排的座位，有人刚刚坐过。'],['photo3','窗边的影子','陈默 · 2016/06/16 23:54','拍摄者：陈默。可是窗户外面没有走廊。'],['photo4','写给你的纸条','陈默 · 2016/06/17 00:01','不要在群里问我。只有你能看见我。']]:[['photo1','毕业合影（初版）','林晓雨 · 2016/06/16','点开前数一数：名单上是42个人。'],['photo2','旧教学楼走廊','赵凯 · 2016/06/16','拍摄时间显示为00:07，走廊尽头站着一个人。'],['photo3','窗户检查记录','林晓雨 · 2016/06/17','所有窗户都锁着，唯独照片里的那扇窗开着。'],['photo4','毕业合影（最终版）','未知号码 · 日期不详','照片背面多了一行字：你也在里面。']];a.innerHTML='<div class="albumNotice">'+title+' · 点击照片查看备注</div><div class="albumGrid">'+cards.map((c,i)=>'<div class="albumCard"><div class="albumPhoto '+c[0]+'" onclick="revealAlbumPhoto('+i+')">'+c[1]+'</div><p><b>'+c[1]+'</b><br>'+c[2]+'</p></div>').join('')+'</div><div id="albumDetail" class="albumNotice" style="margin-top:14px">相册同步时间：2016/06/17 00:07<br>照片归档交接标签：2016/06/18</div>';window.currentAlbumCards=cards;}
+function openChatAlbum(){addClue('教师线索·档案日期');addClue(activeDesktopChat==='chenmo'?'私密相册照片':'群相册照片');$('desktopChatMessages').classList.add('hidden');let a=$('chatAlbumView');a.classList.remove('hidden');let isPrivate=activeDesktopChat==='chenmo';let title=isPrivate?'陈默与你的私密相册':'高三（7）班 · 群相册';let cards=isPrivate?[['photo2','空教室','陈默 · 2016/06/16 23:51','照片里最后一排的座位，有人刚刚坐过。'],['photo3','窗边的影子','陈默 · 2016/06/16 23:54','拍摄者：陈默。可是窗户外面没有走廊。'],['photo4','写给你的纸条','陈默 · 2016/06/17 00:01','不要在群里问我。只有你能看见我。']]:[['photo1','毕业合影（初版）','林晓雨 · 2016/06/16','点开前数一数：名单上是42个人。'],['photo2','旧教学楼走廊','赵凯 · 2016/06/16','拍摄时间显示为00:07，走廊尽头站着一个人。'],['photo3','窗户检查记录','林晓雨 · 2016/06/17','所有窗户都锁着，唯独照片里的那扇窗开着。'],['photo4','毕业合影（最终版）','未知号码 · 日期不详','照片背面多了一行字：你也在里面。']];a.innerHTML='<div class="albumNotice">'+title+' · 点击照片查看备注</div><div class="albumGrid">'+cards.map((c,i)=>'<div class="albumCard"><div class="albumPhoto '+c[0]+'" onclick="revealAlbumPhoto('+i+')">'+c[1]+'</div><p><b>'+c[1]+'</b><br>'+c[2]+'</p></div>').join('')+'</div><div id="albumDetail" class="albumNotice" style="margin-top:14px">相册同步时间：2016/06/17 00:07<br>照片归档交接标签：2016/06/18</div>';window.currentAlbumCards=cards;}
 function revealAlbumPhoto(i){let c=window.currentAlbumCards[i];$('albumDetail').textContent=c[1]+'：'+c[3];addClue(activeDesktopChat==='chenmo'?'陈默私密相册':'群相册照片');}
 function openChatApp(){$('teacherMode').classList.add('hidden');$('chatApp').classList.remove('hidden');$('chatAppTitle').innerHTML='✉ 校友通讯录 <small>· 2016届高三（7）班</small>';$('teacherLoginOpen').classList.remove('hidden');switchDesktopChat('group');}
 function closeChatApp(){$('chatApp').classList.add('hidden');}
-function openRecoveredNote(){addClue('教师线索·考勤时间');$('notePopup').classList.remove('hidden');}
+function openRecoveredNote(){addClue('教师线索·考勤时间');addClue('未读备忘录');$('notePopup').classList.remove('hidden');}
 
 function teacherClueCount(){return ['教师线索·旧账号','教师线索·档案日期','教师线索·考勤时间'].filter(x=>clues.includes(x)).length;}
 function openTeacherLogin(){const n=teacherClueCount();$('teacherLoginModal').classList.remove('hidden');$('teacherLoginError').textContent='';$('teacherLockNotice').textContent=n===3?'三段线索已齐全：教师身份验证已开放。':'权限锁定：已找到 '+n+'/3 段线索。请检查班级群消息、群相册和未读备忘录。';$('teacherAccount').value='';$('teacherPassword').value='';}
@@ -325,6 +366,7 @@ function chooseTeacherEnding(which){const box=$('teacherEndingResult');if(!box)r
 function sendDesktopChat(){let input=$('desktopChatInput'),t=input.value.trim();if(!t)return;input.value='';let box=$('desktopChatMessages');let me=document.createElement('div');me.className='chatmsg me';me.innerHTML='<span class="chatstamp">我 · 刚刚</span>';me.appendChild(document.createTextNode(t));box.appendChild(me);let reply='未知号码：别在这里打出那个名字。去看备忘录里的时间。';if(/0707|00:07/.test(t)){reply='未知号码：你还记得。旧教学楼的门牌号是0707。那晚最后一个离开教室的人，是你。';addClue('桌面聊天暗号')}else if(/陈默|20160742/.test(t)){reply='陈默：终于肯来找我了。你退出网站的时候，有没有回头看？';addClue('桌面发现陈默')}else if(/照片|43|窗户/.test(t)){reply='林晓雨：别数人头。那张照片里有一扇窗户是开着的，可拍照那天，所有窗户都锁了。';addClue('窗户线索')}setTimeout(()=>{let d=document.createElement('div');d.className='chatmsg';let stamp=document.createElement('span');stamp.className='chatstamp';stamp.textContent='未知号码 · 刚刚';d.appendChild(stamp);d.appendChild(document.createTextNode(reply));box.appendChild(d);box.scrollTop=box.scrollHeight;},350);box.scrollTop=box.scrollHeight;}
 
 function portalTab(key,btn){
+ const portalClues={schedule:'课表记录',attendance:'考勤记录',records:'陈默学籍备注',contacts:'通讯录异常',forum:'论坛删除帖'};if(portalClues[key])addClue(portalClues[key]);
  if(key==='attendance'&&window.campusLoggedAccount==='陈默2016'){triggerChenmoAttendanceGlitch();return;}
  document.querySelectorAll('.portalSection').forEach(x=>x.classList.remove('active'));
  let target=$('p-'+key);if(target)target.classList.add('active');
@@ -351,10 +393,10 @@ function triggerChenmoAttendanceGlitch(){
 }
 function showStudentPortal(){document.querySelectorAll('body > .top,body > .hero,body > .nav,body > main,body > footer,#fakeDesktop,#chatApp,#campusLogin').forEach(x=>x.classList.add('hidden'));$('studentPortal').classList.remove('hidden');let who=window.campusLoggedAccount||'程宗玉2016';$('portalUserName').textContent=who;$('portalGreeting').textContent=who==='陈默2016'?'欢迎回来。你的座位一直为你保留。':'欢迎 '+who+' 登录，今天也请按时完成学习任务。';$('recordName').textContent=who.replace(/2016$/,'');let sid=who==='林晓雨2016'?'20160618':who==='陈默2016'?'20160742':'20160716';$('portalMiniProfile').innerHTML='学号：'+sid+'<br>班级：高三（7）班<br>学籍状态：'+(who==='陈默2016'?'档案状态异常':'在籍');portalTab('overview');}
 function leaveStudentPortal(){$('studentPortal').classList.add('hidden');window.campusLoggedAccount='';document.querySelectorAll('body > .top,body > .hero,body > .nav,body > main,body > footer').forEach(x=>x.classList.remove('hidden'));window.scrollTo(0,0);}
-function queryGrades(){let exam=$('gradeExam').value;$('gradeResult').classList.remove('hidden');$('gradeResult').innerHTML='<b>'+exam+'</b><br>姓名：'+(window.campusLoggedAccount||'程宗玉2016').replace(/2016$/,'')+'　班级：高三（7）班<br><br>语文　112　数学　126　英语　119<br>物理　84　化学　87　生物　89<br><b>总分：617　班级排名：08</b><br><span class="portalMuted">成绩数据为剧情模拟数据。</span><br><br><span style="color:#9a6666">附注：学号 20160742 的成绩记录仍在本批次中。</span>';addClue('学生成绩查询');}
-function portalNotice(i){let a=['请各班班主任于6月18日前核对毕业生档案。高三（7）班纸质名单42人，影像资料目录43项。差异项暂不处理。','成绩复查申请已截止。系统检测到一条无姓名成绩记录，分数栏为空，提交时间为 00:07。','旧版校园网维护期间，请勿访问路径 /archive/0707/ 。该目录已停用。'];$('portalNoticeResult').classList.remove('hidden');$('portalNoticeResult').textContent=a[i];if(i===0)addClue('内部档案复核通知');}
-function showExtraRecord(){$('extraRecord').classList.remove('hidden');$('extraRecord').textContent='档案室手写备注：陈默，学号20160742。毕业手续未完成。照片领取签名：已签收。签收日期：2016-06-18。';addClue('陈默学籍备注');}
-function showDeletedPost(){$('deletedPost').classList.remove('hidden');$('deletedPost').textContent='帖子内容恢复缓存：我们班点名一直是42个人，但老师每次收作业都会多收一本。那本作业本封面写着：陈默。';addClue('论坛删除帖');}
+function queryGrades(){let exam=$('gradeExam').value;$('gradeResult').classList.remove('hidden');addClue('成绩记录');$('gradeResult').innerHTML='<b>'+exam+'</b><br>姓名：'+(window.campusLoggedAccount||'程宗玉2016').replace(/2016$/,'')+'　班级：高三（7）班<br><br>语文　112　数学　126　英语　119<br>物理　84　化学　87　生物　89<br><b>总分：617　班级排名：08</b><br><span class="portalMuted">成绩数据为剧情模拟数据。</span><br><br><span style="color:#9a6666">附注：学号 20160742 的成绩记录仍在本批次中。</span>';addClue('学生成绩查询');}
+function portalNotice(i){if(i===0)addClue('内部档案复核通知');let a=['请各班班主任于6月18日前核对毕业生档案。高三（7）班纸质名单42人，影像资料目录43项。差异项暂不处理。','成绩复查申请已截止。系统检测到一条无姓名成绩记录，分数栏为空，提交时间为 00:07。','旧版校园网维护期间，请勿访问路径 /archive/0707/ 。该目录已停用。'];$('portalNoticeResult').classList.remove('hidden');$('portalNoticeResult').textContent=a[i];if(i===0)addClue('内部档案复核通知');}
+function showExtraRecord(){addClue('陈默学籍备注');$('extraRecord').classList.remove('hidden');$('extraRecord').textContent='档案室手写备注：陈默，学号20160742。毕业手续未完成。照片领取签名：已签收。签收日期：2016-06-18。';addClue('陈默学籍备注');}
+function showDeletedPost(){addClue('论坛删除帖');$('deletedPost').classList.remove('hidden');$('deletedPost').textContent='帖子内容恢复缓存：我们班点名一直是42个人，但老师每次收作业都会多收一本。那本作业本封面写着：陈默。';addClue('论坛删除帖');}
 
-render();if(visits>2&&stage===0)advance(1);
+render();syncStoryProgress();
 </script></body></html>
