@@ -58,4 +58,40 @@ document.getElementById('search').onclick=()=>{let v=document.getElementById('se
 let count=Number(localStorage.getItem('cx_visits')||1286)+1;localStorage.setItem('cx_visits',count);document.getElementById('visits').textContent=count;document.getElementById('online').textContent=String(23+Math.floor(Math.random()*4));
 if(stage>=1)advance(stage);
 </script>
+
+<style>
+#roomPanel{margin:18px 0}.room-entry{display:flex;gap:8px;flex-wrap:wrap}.room-entry input{flex:1;min-width:150px}
+.room-paper{background:#f4f1e9;border:1px solid #c9c2b2;padding:16px;margin-top:14px;color:#34312b;font-family:serif}
+.room-paper p{border-bottom:1px dashed #aaa;padding:7px 0;margin:0}
+body.late .room-paper{background:#171717;color:#ddd;border-color:#444}
+.bubble.system{border-left:3px solid #9b3333;color:#713333}
+body.late .bubble.system{color:#f0aaaa}
+</style>
+<script>
+(()=>{
+ const nav=document.getElementById('nav');
+ if(!nav || document.getElementById('roomNav')) return;
+ const btn=document.createElement('button');btn.id='roomNav';btn.textContent='内部资料室';btn.dataset.page='room';nav.appendChild(btn);
+ const section=document.createElement('section');section.id='room';section.className='page panel content hidden';
+ section.innerHTML='<h3>校内资料室 / 内部访问</h3><div class="inside"><p>该区域仅供授权教职工查阅。请输入资料室访问码。</p><div class="room-entry"><input id="roomCode" class="field" placeholder="输入访问码"><button class="action" id="roomUnlock">验证</button></div><div id="roomResult" class="hidden room-paper"></div></div>';
+ document.querySelector('main.wrap').insertBefore(section,document.querySelector('.footer'));
+ btn.onclick=()=>{document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!=='room'));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b===btn));window.scrollTo({top:0,behavior:'smooth'})};
+ document.getElementById('roomUnlock').onclick=()=>{
+  const code=document.getElementById('roomCode').value.trim(),out=document.getElementById('roomResult');out.classList.remove('hidden');
+  if(['20160742','0707','2016'].includes(code)){out.innerHTML='<strong>高三（7）班点名记录 · 2016年6月</strong><p>应到人数：42</p><p>实到人数：42</p><p>毕业合影人数：43</p><p>班主任手写批注：第43个座位不要再擦了。他每天都回来。</p><p>档案备注：陈默 / 学号 20160742 / 状态：待重新归档</p>';localStorage.setItem('cx_room_open','1');let n=Number(localStorage.getItem('cx_clues')||0)+1;localStorage.setItem('cx_clues',n);if(typeof advance==='function')advance(2)}
+  else out.textContent='访问码错误。请联系档案室管理员。';
+ };
+ const send=document.getElementById('send'),chat=document.getElementById('chat'),reply=document.getElementById('reply');
+ if(send&&chat&&reply)send.onclick=()=>{
+  const v=reply.value.trim();if(!v)return;
+  const me=document.createElement('div');me.className='bubble me';me.textContent=v;chat.appendChild(me);reply.value='';
+  const q=v.toLowerCase();let answer='未知校友：别再问了。那天之后，名单就没有改过。';
+  if(q.includes('陈默')||q.includes('20160742'))answer='林晓雨：你终于想起来了？陈默就是照片里多出来的那个人。以前他明明一直坐在你旁边。';
+  else if(q.includes('老师')||q.includes('点名')||q.includes('周老师'))answer='周老师：点名册已经封存。不要去档案室找第43页。';
+  else if(q.includes('照片')||q.includes('毕业照')||q.includes('43'))answer='林晓雨：照片洗出来一共43张脸。可我们班，明明只有42个人。';
+  else if(q.includes('那天')||q.includes('晚自习')||q.includes('教室'))answer='未知校友：最后一节晚自习结束后，教室里还有一个人在等你。';
+  setTimeout(()=>{const b=document.createElement('div');b.className='bubble system';b.textContent=answer;chat.appendChild(b);chat.scrollTop=chat.scrollHeight;if(typeof advance==='function')advance(2)},450);
+ };
+})();
+</script>
 </body></html>
