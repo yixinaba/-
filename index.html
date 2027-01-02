@@ -1,98 +1,42 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#eef2f5">
-<title>成祥高级中学 - 官方网站</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eef3f8"><title>成祥高中｜官方网站</title>
 <style>
-:root{--blue:#174b75;--ink:#243444;--muted:#6b7a88;--line:#d9e1e7;--paper:#fff;--bg:#edf1f4}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "PingFang SC","Microsoft YaHei",sans-serif;transition:background 2s,color 2s}
-a,button{font:inherit}button{cursor:pointer}.top{background:#173f63;color:#fff;padding:8px 18px;font-size:12px}.wrap{max-width:980px;margin:auto;padding:0 16px}.mast{background:#fff;border-bottom:4px solid #2c628d}.brand{display:flex;align-items:center;gap:14px;padding:22px 0}.seal{width:58px;height:58px;border:3px double #245b83;border-radius:50%;display:grid;place-items:center;color:#245b83;font-size:27px}.brand h1{margin:0;color:#174b75;font-size:25px;letter-spacing:2px}.brand small{color:#738392}.nav{display:flex;gap:0;overflow:auto;border-top:1px solid var(--line)}.nav button{white-space:nowrap;border:0;background:white;color:#344d62;padding:12px 17px}.nav button:hover,.nav button.active{background:#e9f0f5;color:#124d7c}.hero{margin:20px 0;background:linear-gradient(110deg,#244f70,#6c879a);color:#fff;padding:28px 24px;min-height:145px;display:flex;flex-direction:column;justify-content:center}.hero h2{font-size:24px;margin:0 0 5px}.hero p{margin:0;color:#e4edf3}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.panel{background:var(--paper);border:1px solid var(--line);margin-bottom:18px}.panel h3{margin:0;padding:11px 15px;background:#f4f7f9;border-bottom:1px solid var(--line);font-size:16px;color:#214f72}.inside{padding:14px 16px}.news{list-style:none;margin:0;padding:0}.news li{padding:9px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}.news li:last-child{border:0}.date{color:#8996a1;font-size:12px;white-space:nowrap}.news a{color:#2d536f;text-decoration:none}.news a:hover{text-decoration:underline}.notice{background:#f8fafb;border-left:3px solid #6d91aa;padding:10px 12px;margin:8px 0}.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}.links button,.action{border:1px solid #cbd7df;background:#f8fafb;color:#28516f;padding:10px;text-align:left}.links button:hover,.action:hover{background:#eaf1f5}.content{min-height:310px}.content h2{color:#1e5278;font-size:22px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.field{width:100%;padding:11px;border:1px solid #cbd5dd;background:#fff;margin:6px 0 12px;color:#243444}.footer{text-align:center;color:#83909a;font-size:12px;padding:24px 10px 35px}.hidden{display:none!important}.chat{background:#f4f6f8;padding:12px;border:1px solid var(--line);max-height:300px;overflow:auto}.bubble{background:white;padding:8px 11px;margin:8px 0;max-width:85%;border:1px solid #dfe5e9}.bubble.me{margin-left:auto;background:#e8f1f7}.redacted{letter-spacing:3px;color:#a0aab2}.glitch{animation:flicker 4s infinite}@keyframes flicker{0%,94%,96%,100%{opacity:1}95%{opacity:.25}}
-body.strange{--bg:#e9e9e5;--ink:#343b3b}body.strange .hero{background:linear-gradient(110deg,#344b50,#777e78)}body.strange .mast{border-bottom-color:#65716c}body.strange .brand h1{color:#43564e}body.strange .panel h3{color:#4b5c55}body.strange .nav button.active{background:#e2e5df;color:#3c5149}body.strange .notice{border-left-color:#9b746e}
-body.late{--bg:#181d20;--ink:#d4d9d7;--paper:#22292b;--line:#3a4546;--muted:#9ba8a5}body.late .mast,body.late .nav button{background:#202729}body.late .brand h1,body.late .panel h3,body.late .nav button{color:#c4d0cb}body.late .panel h3{background:#293234}body.late .hero{background:linear-gradient(110deg,#20292a,#3b4541)}body.late .news a{color:#b7cbc2}body.late .notice,body.late .links button,body.late .action{background:#293234;color:#c4d0cb;border-color:#465250}body.late .seal{color:#b7c8bf;border-color:#91a69a}body.late .field,.late .chat,.late .bubble{background:#1a2022;color:#d7dfdb;border-color:#465250}body.late .bubble.me{background:#2c3b38}
-@media(max-width:680px){.grid{grid-template-columns:1fr}.brand h1{font-size:21px}.hero{padding:22px 18px}.hero h2{font-size:21px}.nav button{padding:11px 13px}}
-</style>
-</head>
-<body>
-<div class="top"><div class="wrap">欢迎访问成祥高级中学官方网站　|　校训：明德、笃学、求真、致远</div></div>
-<header class="mast"><div class="wrap">
- <div class="brand"><div class="seal">成</div><div><h1>成祥高级中学</h1><small>CHENGXIANG SENIOR HIGH SCHOOL</small></div></div>
- <nav class="nav" id="nav">
-  <button class="active" data-page="home">网站首页</button><button data-page="about">学校简介</button><button data-page="news">校园新闻</button><button data-page="alumni">校友系统</button><button data-page="archive">学生档案</button><button data-page="contact">联系我们</button>
- </nav>
-</div></header>
-<main class="wrap">
- <section class="hero"><h2 class="glitch" id="heroTitle">欢迎来到成祥高中</h2><p id="heroSub">求知明理，向阳而行。欢迎访问学校官方网站。</p></section>
- <div id="home" class="page">
-  <div class="grid">
-   <section class="panel"><h3>校园新闻 / 通知公告</h3><div class="inside"><ul class="news">
-    <li><span class="date">01-01</span><a href="#" data-open="news">2027年春季学期开学工作安排</a></li>
-    <li><span class="date">12-28</span><a href="#" data-open="news">关于开展校园安全检查的通知</a></li>
-    <li><span class="date">12-16</span><a href="#" data-open="news">我校举行冬季校园文化活动</a></li>
-    <li><span class="date">06-18</span><a href="#" data-open="news">2016届毕业生返校登记安排</a></li>
-   </ul></div></section>
-   <section class="panel"><h3>快速通道</h3><div class="inside links">
-    <button data-open="about">学校概况</button><button data-open="news">新闻公告</button><button data-open="alumni">校友登录</button><button data-open="archive">档案查询</button>
-   </div><div class="inside"><div class="notice">网站公告：近期将进行校友资料核验，请相关同学及时登录。</div><p class="muted">今日访问：<span id="visits">1286</span>　在线人数：<span id="online">23</span></p></div></section>
-  </div>
-  <section class="panel"><h3>校园风采</h3><div class="inside"><p>成祥高中创办于1986年，始终坚持以学生发展为本，努力建设和谐、文明、奋进的校园。</p><p class="muted">温馨提示：本网站为互动剧情作品，学校及人物均为虚构。</p></div></section>
- </div>
- <section id="about" class="page panel content hidden"><h3>学校简介</h3><div class="inside"><h2>成祥高级中学</h2><p>成祥高级中学创办于1986年，是一所注重传统文化与现代教育相结合的普通高级中学。</p><p>学校设有教学楼、实验楼、图书馆、学生宿舍及综合活动中心。多年来，学校坚持“明德、笃学、求真、致远”的校训。</p><div class="notice">校史资料整理中。部分早期资料暂未完成数字化归档。</div><p class="muted">校史办公室　更新日期：2027年1月1日</p></div></section>
- <section id="news" class="page panel content hidden"><h3>校园新闻</h3><div class="inside"><h2>关于2016届毕业生返校登记的通知</h2><p class="muted">发布时间：2016年6月18日　发布部门：校务办公室</p><p>为做好毕业生校友信息整理工作，学校拟于近期开展毕业生返校登记。请各班班主任协助核对学生名单。</p><div class="notice">补充说明：原高三（7）班名单存在一处资料缺项，请知情人员联系档案室。</div><p>请相关同学携带有效证件，于工作日到校务办公室办理登记。</p><p class="muted">附件：2016届毕业生返校登记表（暂不可用）</p><button class="action" id="newsClue">查看原始公告记录</button><p id="newsExtra" class="hidden redacted">原始记录备注：该班应到 42 人，毕业合影记载 43 人。</p></div></section>
- <section id="alumni" class="page panel content hidden"><h3>校友服务平台</h3><div class="inside"><h2>校友账号登录</h2><p>为保护校友资料，请输入姓名与毕业年份进行身份核验。</p><label>姓名</label><input class="field" id="alumniName" placeholder="请输入姓名"><label>毕业年份</label><select class="field" id="year"><option>请选择</option><option>2016</option><option>2017</option><option>2018</option><option>2020</option></select><button class="action" id="login">登录校友系统</button><p id="loginResult" class="notice hidden"></p><div id="chatArea" class="hidden"><h3>校友留言</h3><div class="chat" id="chat"><div class="bubble">林同学：有人还记得高三（7）班的毕业照吗？</div><div class="bubble">周同学：那张照片不是少了一个人吗？</div><div class="bubble">管理员：请勿传播未经核实的信息。</div></div><input id="reply" class="field" placeholder="输入留言（剧情互动）"><button class="action" id="send">发送留言</button></div></div></section>
- <section id="archive" class="page panel content hidden"><h3>学生档案查询</h3><div class="inside"><h2>学生资料检索</h2><p>请输入姓名或学号。仅展示已开放的虚构剧情档案。</p><input id="searchName" class="field" placeholder="例如：陈默 / 20160742"><button class="action" id="search">查询档案</button><div id="archiveResult" class="notice hidden"></div></div></section>
- <section id="contact" class="page panel content hidden"><h3>联系我们</h3><div class="inside"><h2>学校联系方式</h2><p>地址：成祥市育才路 16 号（虚构地址）</p><p>校务办公室：工作日 08:00—17:00</p><p>网站维护：信息中心</p><p class="muted">如发现网站资料错误，请联系管理员。</p></div></section>
- <div class="footer">成祥高级中学 版权所有 © 2027　|　网站备案信息：剧情虚构<br>建议使用手机或电脑浏览器访问</div>
-</main>
+*{box-sizing:border-box}body{margin:0;background:#edf2f7;color:#26384a;font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;transition:background .8s,color .8s}.top{background:#183b60;color:#eaf3fb;padding:8px max(18px,calc((100% - 1040px)/2));font-size:12px;display:flex;justify-content:space-between}.hero{background:linear-gradient(120deg,#fff,#e6eef6);padding:25px 18px;border-bottom:1px solid #dce5ed}.brand,.navin,.wrap,footer{max-width:1040px;margin:auto}.brand{display:flex;align-items:center;gap:15px}.seal{width:56px;height:56px;border:2px solid #315b83;border-radius:50%;display:grid;place-items:center;color:#315b83;font-size:22px;font-weight:bold}.brand h1{margin:0;color:#1f4265;font-size:25px;letter-spacing:4px}.brand p{margin:0;color:#71849a;font-size:12px;letter-spacing:2px}.nav{background:#244d78;color:white}.navin{display:flex;overflow:auto;padding:0 8px}.nav a{padding:12px 17px;white-space:nowrap;font-size:13px}.nav a:hover{background:#183b60}.wrap{padding:24px 16px}.notice{background:#fff7e8;border:1px solid #f0dfbd;padding:10px 14px;color:#856b3c;font-size:13px;margin-bottom:18px}.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}.panel{background:white;border:1px solid #dce5ed;border-radius:5px;margin-bottom:18px;overflow:hidden}.pt{padding:12px 16px;border-bottom:1px solid #e4ebf1;color:#244d78;font-weight:700;display:flex;justify-content:space-between}.body{padding:15px 16px}.news{padding:11px 0;border-bottom:1px dashed #e0e6ec;display:flex;gap:12px}.news:last-child{border:0}.date{color:#8495a6;font-size:12px;min-width:75px}.news button,.btn{border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}.news button:hover{color:#a04c45}.muted{color:#8493a1;font-size:13px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick button{background:#f1f5f9;border:1px solid #e0e8ef;padding:12px;color:#315b83;border-radius:4px;cursor:pointer}.field{width:100%;padding:10px;border:1px solid #ccd8e2;border-radius:3px;margin:5px 0 10px;font:inherit}.action{background:#244d78;color:white;border:0;border-radius:3px;padding:9px 15px;cursor:pointer}.result{background:#f4f7fa;padding:12px;margin-top:12px;white-space:pre-wrap;font-size:13px;min-height:30px}.chat{height:190px;overflow:auto;background:#f6f8fa;padding:10px;margin:8px 0}.bubble{background:white;border:1px solid #e0e6ec;border-radius:5px;padding:8px 10px;margin:7px 0;max-width:92%;font-size:13px}.bubble.me{margin-left:auto;background:#e8f0f8}.foot{border-top:1px solid #dce5ed;color:#8291a0;text-align:center;padding:25px 15px;font-size:12px}.hidden{display:none!important}
+body.odd{background:#101419;color:#b9c0c7}body.odd .hero{background:#171e25;border-color:#303a44}body.odd .brand h1,body.odd .brand p{color:#aebbc8}body.odd .panel{background:#1a222b;border-color:#303a44}body.odd .pt{color:#b6c8d9;border-color:#303a44}body.odd .body,body.odd .bubble,body.odd .result{background:#202a34;color:#c3ccd5;border-color:#3a4652}body.odd .quick button{background:#202a34;color:#c3ccd5;border-color:#3a4652}body.odd .notice{background:#29241e;color:#c9b89b;border-color:#554a38}body.odd .foot{border-color:#303a44}
+body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{background:#090d12}body.deep .hero,body.deep .panel{background:#111820;border-color:#29333e}body.deep .brand h1,body.deep .pt{color:#c6d4e1}body.deep .brand p,body.deep .muted{color:#7f8d9a}body.deep .body,body.deep .bubble,body.deep .result{background:#151e27;color:#c6cbd0;border-color:#303b46}body.deep .notice{background:#211b1b;color:#c69a9a;border-color:#4a3030}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.brand h1{font-size:21px}.wrap{padding:16px 12px}.nav a{padding:11px 13px}}
+</style></head><body>
+<div class="top"><span>欢迎访问成祥高中官方网站</span><span id="today">校园信息服务平台</span></div>
+<header class="hero"><div class="brand"><div class="seal">成</div><div><h1 id="schoolTitle">成祥高中</h1><p>CHENGXIANG HIGH SCHOOL · 求真 求实 求新</p></div></div></header>
+<nav class="nav"><div class="navin"><a href="#home">首页</a><a href="#news">校园新闻</a><a href="#notice">通知公告</a><a href="#alumni">校友系统</a><a href="#archive">学生档案</a><a href="#room">内部资料</a></div></nav>
+<main class="wrap" id="home"><div class="notice">温馨提示：为保障校友信息安全，部分历史资料仅向校内人员开放。</div><div class="layout"><section>
+<div class="panel"><div class="pt">学校简介 <span class="muted">ABOUT US</span></div><div class="body">成祥高中创办于上世纪九十年代，是一所注重全面发展、坚持立德树人的普通高级中学。学校秉承“求真、求实、求新”的校训，记录每一位成祥学子的成长。</div></div>
+<div class="panel" id="news"><div class="pt">校园新闻 <span class="muted">CAMPUS NEWS</span></div><div class="body">
+<div class="news"><span class="date">2026-12-28</span><button onclick="story(0)">我校举行冬季校园安全教育主题活动</button></div>
+<div class="news"><span class="date">2026-11-16</span><button onclick="story(1)">校友返校日活动安排及注意事项</button></div>
+<div class="news"><span class="date">2016-06-18</span><button onclick="story(2)">2016届高三年级毕业典礼圆满结束</button></div>
+<div class="news"><span class="date">2016-06-20</span><button onclick="story(3)">关于毕业合影底片的领取通知</button></div>
+<div id="story" class="result hidden"></div></div></div>
+<div class="panel" id="notice"><div class="pt">通知公告 <span class="muted">NOTICE</span></div><div class="body"><p>关于校友档案系统维护的通知</p><p class="muted">旧档案数据正在整理，部分记录可能存在显示异常。如发现问题，请联系档案室。</p><button class="btn" onclick="clue('notice')">查看原始公告记录 →</button><div id="noticeResult" class="result hidden"></div></div></div>
+<div class="panel" id="alumni"><div class="pt">校友系统 <span class="muted">ALUMNI LOGIN</span></div><div class="body"><label>毕业年份</label><input class="field" id="year" value="2016"><label>姓名</label><input class="field" id="name" placeholder="请输入姓名"><button class="action" onclick="login()">登录校友系统</button><div id="chatbox" class="hidden"><div class="chat" id="chat"></div><input class="field" id="msg" placeholder="输入消息…" onkeydown="if(event.key==='Enter')send()"><button class="action" onclick="send()">发送</button></div><div id="loginResult" class="result hidden"></div></div></div>
+</section><aside>
+<div class="panel"><div class="pt">校园服务</div><div class="body quick"><button onclick="document.querySelector('#alumni').scrollIntoView()">校友登录</button><button onclick="document.querySelector('#archive').scrollIntoView()">档案查询</button><button onclick="document.querySelector('#news').scrollIntoView()">校园新闻</button><button onclick="document.querySelector('#room').scrollIntoView()">内部资料室</button></div></div>
+<div class="panel" id="archive"><div class="pt">学生档案查询</div><div class="body"><input class="field" id="search" placeholder="姓名 / 学号"><button class="action" onclick="lookup()">查询档案</button><div id="archiveResult" class="result">请输入查询条件。</div></div></div>
+<div class="panel" id="room"><div class="pt">内部资料室 <span class="muted">STAFF ONLY</span></div><div class="body"><p class="muted">请输入内部资料访问编号。</p><input class="field" id="code" placeholder="访问编号"><button class="action" onclick="unlock()">验证身份</button><div id="roomResult" class="result hidden"></div></div></div>
+<div class="panel"><div class="pt">联系我们</div><div class="body muted">学校办公室：工作日 08:00—17:00<br>地址：成祥市育才路 18 号<br>邮编：000000</div></div>
+</aside></div></main>
+<footer class="foot">成祥高中官方网站 · 本网站为虚构互动叙事作品，学校、人物及事件均为虚构。<br>© 成祥高中 CHENGXIANG HIGH SCHOOL</footer>
 <script>
-const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('#nav button')];
-let stage=Number(localStorage.getItem('cx_stage')||0);
-function show(id){pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id!=='home')window.scrollTo({top:0,behavior:'smooth'});if(stage>=2)document.body.classList.add('late');}
-nav.forEach(b=>b.onclick=()=>show(b.dataset.page));
-document.querySelectorAll('[data-open]').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.open)});
-function advance(n){stage=Math.max(stage,n);localStorage.setItem('cx_stage',stage);if(stage===1){document.body.classList.add('strange');document.getElementById('heroSub').textContent='网站资料更新中。部分历史记录暂不可用。'}if(stage>=2){document.body.classList.add('late');document.getElementById('heroTitle').textContent='欢迎回来，陈同学';document.getElementById('heroSub').textContent='你的座位，我们一直替你留着。'} }
-document.getElementById('newsClue').onclick=()=>{document.getElementById('newsExtra').classList.toggle('hidden');advance(1)};
-document.getElementById('login').onclick=()=>{let name=document.getElementById('alumniName').value.trim(),year=document.getElementById('year').value;let r=document.getElementById('loginResult');r.classList.remove('hidden');if(!name||year==='请选择'){r.textContent='请填写姓名和毕业年份。';return}if(year==='2016'){r.textContent='身份核验通过。欢迎回来，'+name+'。系统检测到一条未读留言。';document.getElementById('chatArea').classList.remove('hidden');advance(1)}else{r.textContent='暂未找到匹配记录，请核对信息。'}};
-document.getElementById('send').onclick=()=>{let v=document.getElementById('reply').value.trim();if(!v)return;let b=document.createElement('div');b.className='bubble me';b.textContent=v;document.getElementById('chat').appendChild(b);document.getElementById('reply').value='';setTimeout(()=>{let x=document.createElement('div');x.className='bubble';x.textContent='未知校友：你不该再提起那天的事。';document.getElementById('chat').appendChild(x);advance(2)},900)};
-document.getElementById('search').onclick=()=>{let v=document.getElementById('searchName').value.trim(),r=document.getElementById('archiveResult');r.classList.remove('hidden');if(!v){r.textContent='请输入查询内容。';return}if(v.includes('陈')||v==='20160742'){r.innerHTML='<strong>档案检索结果</strong><br>姓名：陈默<br>班级：高三（7）班<br>毕业年份：2016<br>档案状态：<span class="redacted">已注销 / 重新归档</span><br><br><span class="redacted">备注：此学生于2016年6月离校。照片采集时间：2027年1月1日。</span>';advance(2)}else r.textContent='未找到匹配档案。请确认姓名或学号。'};
-let count=Number(localStorage.getItem('cx_visits')||1286)+1;localStorage.setItem('cx_visits',count);document.getElementById('visits').textContent=count;document.getElementById('online').textContent=String(23+Math.floor(Math.random()*4));
-if(stage>=1)advance(stage);
-</script>
-
-<style>
-#roomPanel{margin:18px 0}.room-entry{display:flex;gap:8px;flex-wrap:wrap}.room-entry input{flex:1;min-width:150px}
-.room-paper{background:#f4f1e9;border:1px solid #c9c2b2;padding:16px;margin-top:14px;color:#34312b;font-family:serif}
-.room-paper p{border-bottom:1px dashed #aaa;padding:7px 0;margin:0}
-body.late .room-paper{background:#171717;color:#ddd;border-color:#444}
-.bubble.system{border-left:3px solid #9b3333;color:#713333}
-body.late .bubble.system{color:#f0aaaa}
-</style>
-<script>
-(()=>{
- const nav=document.getElementById('nav');
- if(!nav || document.getElementById('roomNav')) return;
- const btn=document.createElement('button');btn.id='roomNav';btn.textContent='内部资料室';btn.dataset.page='room';nav.appendChild(btn);
- const section=document.createElement('section');section.id='room';section.className='page panel content hidden';
- section.innerHTML='<h3>校内资料室 / 内部访问</h3><div class="inside"><p>该区域仅供授权教职工查阅。请输入资料室访问码。</p><div class="room-entry"><input id="roomCode" class="field" placeholder="输入访问码"><button class="action" id="roomUnlock">验证</button></div><div id="roomResult" class="hidden room-paper"></div></div>';
- document.querySelector('main.wrap').insertBefore(section,document.querySelector('.footer'));
- btn.onclick=()=>{document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!=='room'));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b===btn));window.scrollTo({top:0,behavior:'smooth'})};
- document.getElementById('roomUnlock').onclick=()=>{
-  const code=document.getElementById('roomCode').value.trim(),out=document.getElementById('roomResult');out.classList.remove('hidden');
-  if(['20160742','0707','2016'].includes(code)){out.innerHTML='<strong>高三（7）班点名记录 · 2016年6月</strong><p>应到人数：42</p><p>实到人数：42</p><p>毕业合影人数：43</p><p>班主任手写批注：第43个座位不要再擦了。他每天都回来。</p><p>档案备注：陈默 / 学号 20160742 / 状态：待重新归档</p>';localStorage.setItem('cx_room_open','1');let n=Number(localStorage.getItem('cx_clues')||0)+1;localStorage.setItem('cx_clues',n);if(typeof advance==='function')advance(2)}
-  else out.textContent='访问码错误。请联系档案室管理员。';
- };
- const send=document.getElementById('send'),chat=document.getElementById('chat'),reply=document.getElementById('reply');
- if(send&&chat&&reply)send.onclick=()=>{
-  const v=reply.value.trim();if(!v)return;
-  const me=document.createElement('div');me.className='bubble me';me.textContent=v;chat.appendChild(me);reply.value='';
-  const q=v.toLowerCase();let answer='未知校友：别再问了。那天之后，名单就没有改过。';
-  if(q.includes('陈默')||q.includes('20160742'))answer='林晓雨：你终于想起来了？陈默就是照片里多出来的那个人。以前他明明一直坐在你旁边。';
-  else if(q.includes('老师')||q.includes('点名')||q.includes('周老师'))answer='周老师：点名册已经封存。不要去档案室找第43页。';
-  else if(q.includes('照片')||q.includes('毕业照')||q.includes('43'))answer='林晓雨：照片洗出来一共43张脸。可我们班，明明只有42个人。';
-  else if(q.includes('那天')||q.includes('晚自习')||q.includes('教室'))answer='未知校友：最后一节晚自习结束后，教室里还有一个人在等你。';
-  setTimeout(()=>{const b=document.createElement('div');b.className='bubble system';b.textContent=answer;chat.appendChild(b);chat.scrollTop=chat.scrollHeight;if(typeof advance==='function')advance(2)},450);
- };
-})();
-</script>
-</body></html>
-<!-- GitHub write access check -->
+const $=id=>document.getElementById(id);let stage=Number(localStorage.cxStage||0),clues=JSON.parse(localStorage.cxClues||'[]'),visits=Number(localStorage.cxVisits||0)+1;localStorage.cxVisits=visits;
+function render(){document.body.classList.toggle('odd',stage===1);document.body.classList.toggle('deep',stage>=2);if(stage>=2)$('schoolTitle').textContent='欢迎回来，陈同学';$('today').textContent=stage>=2?'档案室在线 · 你终于回来了':'校园信息服务平台';}
+function advance(n){stage=Math.max(stage,n);localStorage.cxStage=stage;render()}
+function addClue(s){if(!clues.includes(s)){clues.push(s);localStorage.cxClues=JSON.stringify(clues)}if(clues.length>=2)advance(1);if(clues.length>=4)advance(2)}
+function clue(){ $('noticeResult').classList.remove('hidden');$('noticeResult').textContent='原始公告（2016年6月）：高三（7）班毕业合影已归档。纸质点名册记录：应到 42 人，实到 42 人。照片背面标注：共 43 人。';addClue('公告记录')}
+function story(i){let a=['学校提醒全体师生注意冬季用电安全。','校友返校日将开放教学楼及校史展厅。','2016届毕业典礼于礼堂举行。所有班级均已完成合影归档。','请2016届高三（7）班同学领取毕业照。底片共43人。名单人数：42人。'];$('story').classList.remove('hidden');$('story').textContent=a[i];if(i>=2)addClue('毕业新闻')}
+function login(){if($('year').value.trim()!=='2016'){$('loginResult').classList.remove('hidden');$('loginResult').textContent='未找到该届校友记录。';return}let n=$('name').value.trim();if(!n){$('loginResult').classList.remove('hidden');$('loginResult').textContent='请输入姓名。';return}$('loginResult').classList.add('hidden');$('chatbox').classList.remove('hidden');$('chat').innerHTML='';say('系统','校友身份验证通过。正在连接2016届校友留言板……');say('林晓雨','你也是高三（7）班的吗？最近有人又在问那张毕业照。');if(/陈默|陈同学/.test(n)){say('林晓雨','……你怎么会知道这个名字？他明明就在照片里。你当年不是坐他旁边吗？');addClue('陈默的名字')} }
+function say(w,t,me=false){let d=document.createElement('div');d.className='bubble'+(me?' me':'');d.textContent=(me?'我':w)+'：'+t;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight}
+function send(){let t=$('msg').value.trim();if(!t)return;$('msg').value='';say('',t,true);let r='';if(/陈默|20160742/.test(t)){r='林晓雨：别再查陈默了。档案上写着已注销，可我昨天还看见他坐在最后一排。';addClue('陈默线索')}else if(/老师|周老师|点名/.test(t)){r='周老师：点名册已经封存。不要去档案室找第43页。';addClue('老师的警告')}else if(/照片|毕业照|43/.test(t)){r='林晓雨：冲洗出来一共43张脸。可我们班只有42个人。你看见最边上的那个人了吗？';addClue('照片异常')}else if(/那天|晚自习|教室/.test(t)){r='未知校友：最后一节晚自习后，教室里还有人在等你。你为什么没回来？';addClue('晚自习记录')}else{r='未知校友：这件事不要再提了。你真的不记得那天发生什么了吗？'}setTimeout(()=>say('校友',r),250)}
+function lookup(){let q=$('search').value.trim();if(!q)return;$('archiveResult').textContent='未找到匹配记录。';if(/陈|20160742/.test(q)){$('archiveResult').textContent='姓名：陈默\n学号：20160742\n班级：高三（7）班\n档案状态：已注销 / 重新归档\n最后修改：2027-01-01 23:17\n照片采集日期：2027-01-01';addClue('陈默档案')}}
+function unlock(){let c=$('code').value.trim();$('roomResult').classList.remove('hidden');if(['20160742','0707','2016'].includes(c)){$('roomResult').textContent='【高三（7）班点名记录】\n应到：42\n实到：42\n毕业合影：43\n班主任手写批注：第43个座位不要再擦了。他每天都回来。';addClue('内部点名册');advance(2)}else $('roomResult').textContent='访问编号错误。'}
+render();if(visits>2&&stage===0)advance(1);
+</script></body></html>
