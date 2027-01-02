@@ -53,7 +53,27 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
 @media(max-width:720px){.portalGrid{grid-template-columns:1fr}.portalBrand h1{font-size:18px}.portalTiles{grid-template-columns:repeat(2,minmax(0,1fr))}.portalWrap{margin:12px auto}}
 
 .attendanceGlitch{position:fixed;inset:0;z-index:100000;background:#030609;color:#e7edf2;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:700 clamp(22px,6vw,38px)/1.9 monospace;overflow:hidden;animation:attendanceFlicker .09s steps(2,end) infinite}.attendanceGlitch:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff12 0 1px,transparent 1px 4px);mix-blend-mode:screen}.attendanceGlitchText{position:relative;text-shadow:3px 0 #a00,-3px 0 #08a;animation:attendanceJitter .13s infinite alternate}.attendanceGlitchText span{display:block;letter-spacing:3px}@keyframes attendanceFlicker{0%,100%{opacity:1;filter:contrast(1.4)}50%{opacity:.72;filter:invert(.18) contrast(2)}}@keyframes attendanceJitter{from{transform:translate(-2px,1px) skewX(-2deg)}to{transform:translate(3px,-1px) skewX(2deg)}}
-.passwordBlob{border:0;border-radius:50%;padding:2px 9px;background:#171717;color:#080808;letter-spacing:2px;cursor:pointer}.archiveGlitch{position:fixed;inset:0;z-index:99999;background:#050505;color:#eee;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:20px monospace;animation:flash .12s steps(2) infinite}.glitchFace{width:180px;height:210px;border-radius:48%;background:#171717;box-shadow:0 0 45px #900;position:relative;animation:jolt .16s infinite alternate}.glitchEyes{padding-top:65px;font-size:28px}.glitchMouth{margin:35px auto;width:65px;height:30px;border-radius:50%;background:#050505;border:2px solid #900}.glitchText{margin-top:25px;line-height:2;text-shadow:2px 0 #a00,-2px 0 #06a}@keyframes flash{50%{filter:contrast(2) invert(.1)}}@keyframes jolt{to{transform:translateX(6px) skewX(4deg)}}</style></head><body>
+.passwordBlob{border:0;border-radius:50%;padding:2px 9px;background:#171717;color:#080808;letter-spacing:2px;cursor:pointer}.archiveGlitch{position:fixed;inset:0;z-index:99999;background:#050505;color:#eee;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:20px monospace;animation:flash .12s steps(2) infinite}.glitchFace{width:180px;height:210px;border-radius:48%;background:#171717;box-shadow:0 0 45px #900;position:relative;animation:jolt .16s infinite alternate}.glitchEyes{padding-top:65px;font-size:28px}.glitchMouth{margin:35px auto;width:65px;height:30px;border-radius:50%;background:#050505;border:2px solid #900}.glitchText{margin-top:25px;line-height:2;text-shadow:2px 0 #a00,-2px 0 #06a}@keyframes flash{50%{filter:contrast(2) invert(.1)}}@keyframes jolt{to{transform:translateX(6px) skewX(4deg)}}
+/* Chat app scrolling and iOS touch fixes */
+#chatApp{min-height:0;min-width:0}
+.chatlayout{flex:1 1 0;min-height:0;height:0;overflow:hidden}
+.chatpeople,.chatcontent{min-height:0;min-width:0;overflow:hidden}
+.chatpeople{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y}
+.chatcontent{display:flex;flex-direction:column}
+.chatmessages,.chatAlbumView{flex:1 1 0;min-height:0;height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;scrollbar-gutter:stable}
+.chatfoot{flex:0 0 auto}
+@media(max-width:560px){
+ #chatApp{inset:8px 8px auto;height:calc(100vh - 16px);height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);min-height:0}
+ .chatlayout{grid-template-columns:minmax(94px,28%) minmax(0,1fr)}
+ .chatpeople{padding:6px}
+ .chatmessages{padding:10px}
+ .chatmsg{max-width:96%;overflow-wrap:anywhere}
+ .chattoolbar{flex-wrap:wrap}
+ .chattoolbar>div{display:flex;gap:4px;flex-wrap:wrap}
+ .chattoolbar button{margin-left:0}
+ .chatAlbumView{padding:10px}
+}
+</style></head><body>
 <div class="top"><span>欢迎访问成祥高中官方网站</span><span id="today">校园信息服务平台</span></div>
 <header class="hero"><div class="brand"><div class="seal">成</div><div><h1 id="schoolTitle">成祥高中</h1><p>CHENGXIANG HIGH SCHOOL · 求真 求实 求新</p></div></div></header>
 <nav class="nav"><div class="navin"><a href="#home">首页</a><a href="#news">校园新闻</a><a href="#notice">通知公告</a><a href="#archive">学生档案</a><a href="#room">内部资料</a><button class="exitbtn" onclick="openCampusLogin()">校园网登录</button><button class="exitbtn" onclick="exitSchool()">退出校园网</button></div></nav>
