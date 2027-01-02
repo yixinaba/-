@@ -154,7 +154,7 @@ function openCampusLogin(){$('campusLogin').classList.remove('hidden');$('campus
 function closeCampusLogin(){$('campusLogin').classList.add('hidden');}
 function submitCampusLogin(e){
  if(e)e.preventDefault();
- const clean=v=>String(v||'').normalize('NFKC').replace(/[\\s\\u200B-\\u200D\\uFEFF]/g,'');
+ const clean=v=>String(v||'').normalize('NFKC').replace(/[\s\u200B-\u200D\uFEFF]/g,'');
  const rawAccount=clean($('campusAccount').value);
  const password=clean($('campusPassword').value);
  const error=$('campusLoginError');
@@ -165,7 +165,7 @@ function submitCampusLogin(e){
  if(!Object.prototype.hasOwnProperty.call(studentAccounts,account)){
   error.textContent='未查询到该学生账号，请检查输入内容。';return false;
  }
- if(!/^\\d{8}$/.test(password)||password!==studentAccounts[account]){
+ if(!/^\d{8}$/.test(password)||password!==studentAccounts[account]){
   error.textContent='密码不正确，请检查8位数字密码。';return false;
  }
  if(window.campusLoginPending)return false;
