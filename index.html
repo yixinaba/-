@@ -222,7 +222,7 @@ function triggerChenmoAttendanceGlitch(){
   window.campusLoggedAccount='';
   window.campusLoginPending=false;
   window.scrollTo(0,0);
- },4800);
+ },2000);
 }
 function showStudentPortal(){document.querySelectorAll('body > .top,body > .hero,body > .nav,body > main,body > footer,#fakeDesktop,#chatApp,#campusLogin').forEach(x=>x.classList.add('hidden'));$('studentPortal').classList.remove('hidden');let who=window.campusLoggedAccount||'程宗玉2016';$('portalUserName').textContent=who;$('portalGreeting').textContent=who==='陈默2016'?'欢迎回来。你的座位一直为你保留。':'欢迎 '+who+' 登录，今天也请按时完成学习任务。';$('recordName').textContent=who.replace(/2016$/,'');let sid=who==='林晓雨2016'?'20160618':who==='陈默2016'?'20160742':'20160716';$('portalMiniProfile').innerHTML='学号：'+sid+'<br>班级：高三（7）班<br>学籍状态：'+(who==='陈默2016'?'档案状态异常':'在籍');portalTab('overview');}
 function leaveStudentPortal(){$('studentPortal').classList.add('hidden');window.campusLoggedAccount='';document.querySelectorAll('body > .top,body > .hero,body > .nav,body > main,body > footer').forEach(x=>x.classList.remove('hidden'));window.scrollTo(0,0);}
