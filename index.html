@@ -55,7 +55,7 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
 </style></head><body>
 <div class="top"><span>欢迎访问成祥高中官方网站</span><span id="today">校园信息服务平台</span></div>
 <header class="hero"><div class="brand"><div class="seal">成</div><div><h1 id="schoolTitle">成祥高中</h1><p>CHENGXIANG HIGH SCHOOL · 求真 求实 求新</p></div></div></header>
-<nav class="nav"><div class="navin"><a href="#home">首页</a><a href="#news">校园新闻</a><a href="#notice">通知公告</a><a href="#alumni">校友系统</a><a href="#archive">学生档案</a><a href="#room">内部资料</a><button class="exitbtn" onclick="openCampusLogin()">校园网登录</button><button class="exitbtn" onclick="exitSchool()">退出校园网</button></div></nav>
+<nav class="nav"><div class="navin"><a href="#home">首页</a><a href="#news">校园新闻</a><a href="#notice">通知公告</a><a href="#archive">学生档案</a><a href="#room">内部资料</a><button class="exitbtn" onclick="openCampusLogin()">校园网登录</button><button class="exitbtn" onclick="exitSchool()">退出校园网</button></div></nav>
 <main class="wrap" id="home"><div class="notice">温馨提示：为保障校友信息安全，部分历史资料仅向校内人员开放。</div><div class="layout"><section>
 <div class="panel"><div class="pt">学校简介 <span class="muted">ABOUT US</span></div><div class="body">成祥高中创办于上世纪九十年代，是一所注重全面发展、坚持立德树人的普通高级中学。学校秉承“求真、求实、求新”的校训，记录每一位成祥学子的成长。</div></div>
 <div class="panel" id="news"><div class="pt">校园新闻 <span class="muted">CAMPUS NEWS</span></div><div class="body">
@@ -65,9 +65,8 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
 <div class="news"><span class="date">2016-06-20</span><button onclick="story(3)">关于毕业合影底片的领取通知</button></div>
 <div id="story" class="result hidden"></div></div></div>
 <div class="panel" id="notice"><div class="pt">通知公告 <span class="muted">NOTICE</span></div><div class="body"><p>关于校友档案系统维护的通知</p><p class="muted">旧档案数据正在整理，部分记录可能存在显示异常。如发现问题，请联系档案室。</p><button class="btn" onclick="clue('notice')">查看原始公告记录 →</button><div id="noticeResult" class="result hidden"></div></div></div>
-<div class="panel" id="alumni"><div class="pt">校友系统 <span class="muted">ALUMNI LOGIN</span></div><div class="body"><label>毕业年份</label><input class="field" id="year" value="2016"><label>姓名</label><input class="field" id="name" placeholder="请输入姓名"><button class="action" onclick="login()">登录校友系统</button><div id="loginResult" class="result hidden"></div></div></div>
 </section><aside>
-<div class="panel"><div class="pt">校园服务</div><div class="body quick"><button onclick="document.querySelector('#alumni').scrollIntoView()">校友登录</button><button onclick="document.querySelector('#archive').scrollIntoView()">档案查询</button><button onclick="document.querySelector('#news').scrollIntoView()">校园新闻</button><button onclick="document.querySelector('#room').scrollIntoView()">内部资料室</button></div></div>
+<div class="panel"><div class="pt">校园服务</div><div class="body quick"><button onclick="document.querySelector('#archive').scrollIntoView()">档案查询</button><button onclick="document.querySelector('#news').scrollIntoView()">校园新闻</button><button onclick="document.querySelector('#room').scrollIntoView()">内部资料室</button></div></div>
 <div class="panel" id="archive"><div class="pt">学生档案查询</div><div class="body"><input class="field" id="search" placeholder="姓名 / 学号"><button class="action" onclick="lookup()">查询档案</button><div id="archiveResult" class="result">请输入查询条件。</div></div></div>
 <div class="panel" id="room"><div class="pt">内部资料室 <span class="muted">STAFF ONLY</span></div><div class="body"><p class="muted">请输入内部资料访问编号。</p><input class="field" id="code" placeholder="访问编号"><button class="action" onclick="unlock()">验证身份</button><div id="roomResult" class="result hidden"></div></div></div>
 <div class="panel"><div class="pt">联系我们</div><div class="body muted">学校办公室：工作日 08:00—17:00<br>地址：成祥市育才路 18 号<br>邮编：000000</div></div>
