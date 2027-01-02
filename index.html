@@ -5,10 +5,33 @@
 body.odd{background:#101419;color:#b9c0c7}body.odd .hero{background:#171e25;border-color:#303a44}body.odd .brand h1,body.odd .brand p{color:#aebbc8}body.odd .panel{background:#1a222b;border-color:#303a44}body.odd .pt{color:#b6c8d9;border-color:#303a44}body.odd .body,body.odd .bubble,body.odd .result{background:#202a34;color:#c3ccd5;border-color:#3a4652}body.odd .quick button{background:#202a34;color:#c3ccd5;border-color:#3a4652}body.odd .notice{background:#29241e;color:#c9b89b;border-color:#554a38}body.odd .foot{border-color:#303a44}
 body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{background:#090d12}body.deep .hero,body.deep .panel{background:#111820;border-color:#29333e}body.deep .brand h1,body.deep .pt{color:#c6d4e1}body.deep .brand p,body.deep .muted{color:#7f8d9a}body.deep .body,body.deep .bubble,body.deep .result{background:#151e27;color:#c6cbd0;border-color:#303b46}body.deep .notice{background:#211b1b;color:#c69a9a;border-color:#4a3030}
 @media(max-width:700px){.layout{grid-template-columns:1fr}.brand h1{font-size:21px}.wrap{padding:16px 12px}.nav a{padding:11px 13px}}
+
+.exitbtn{margin:6px 8px 6px auto;padding:5px 13px;border:1px solid #ffffff80;border-radius:3px;background:#ffffff18;color:#fff;white-space:nowrap;cursor:pointer;font:inherit;font-size:12px}
+#fakeDesktop{position:fixed;inset:0;z-index:99;background:linear-gradient(145deg,#162b40,#0b1420 65%,#23374b);color:#eef5fb;padding:20px;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.desktopbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c8d7e5;border-bottom:1px solid #ffffff25;padding-bottom:12px}
+.desktopicons{display:flex;gap:22px;flex-wrap:wrap;padding:30px 8px;align-content:flex-start}
+.appicon{width:90px;border:0;background:transparent;color:#f4f7fb;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 4px;border-radius:8px;cursor:pointer;font:inherit;font-size:12px}
+.appicon:active,.appicon:hover{background:#ffffff18}
+.appglyph{width:54px;height:54px;border-radius:13px;display:grid;place-items:center;font-size:27px;background:linear-gradient(145deg,#77a9d5,#315b83);box-shadow:0 5px 18px #0005}
+.desktopbottom{margin-top:auto;color:#b6c7d7;font-size:11px;display:flex;justify-content:space-between;padding:12px 4px}
+#chatApp{position:fixed;z-index:101;inset:5vh 4vw;background:#f0f3f7;color:#26384a;border-radius:12px;box-shadow:0 20px 80px #0009;display:flex;flex-direction:column;overflow:hidden}
+.chathead{background:#244d78;color:white;padding:13px 16px;display:flex;justify-content:space-between;align-items:center}
+.chathead button,.chatfoot button{border:0;border-radius:5px;padding:7px 12px;cursor:pointer}
+.chatlayout{display:grid;grid-template-columns:180px 1fr;min-height:0;flex:1}
+.chatpeople{background:#e4eaf0;padding:12px;border-right:1px solid #d3dce5}
+.person{padding:11px 8px;border-radius:6px;font-size:13px;margin-bottom:5px;background:#fff}
+.chatcontent{display:flex;flex-direction:column;min-width:0}
+.chatmessages{padding:16px;overflow:auto;flex:1;background:#f7f9fb}
+.chatmsg{max-width:85%;background:white;border:1px solid #e0e6ec;border-radius:9px;padding:9px 11px;margin:9px 0;font-size:13px;white-space:pre-wrap}
+.chatmsg.me{margin-left:auto;background:#dcecff}
+.chatstamp{display:block;color:#8b98a5;font-size:10px;margin-bottom:3px}
+.chatfoot{padding:10px 12px;background:white;border-top:1px solid #e0e6ec;display:flex;gap:8px}
+.chatfoot input{flex:1;min-width:0;padding:9px;border:1px solid #ccd8e2;border-radius:5px;font:inherit}
+@media(max-width:560px){#chatApp{inset:2vh 2vw}.chatlayout{grid-template-columns:105px 1fr}.chatpeople{padding:7px}.person{font-size:11px;padding:8px 5px}.chatmessages{padding:9px}.chatmsg{max-width:96%}.desktopicons{gap:8px}}
 </style></head><body>
 <div class="top"><span>欢迎访问成祥高中官方网站</span><span id="today">校园信息服务平台</span></div>
 <header class="hero"><div class="brand"><div class="seal">成</div><div><h1 id="schoolTitle">成祥高中</h1><p>CHENGXIANG HIGH SCHOOL · 求真 求实 求新</p></div></div></header>
-<nav class="nav"><div class="navin"><a href="#home">首页</a><a href="#news">校园新闻</a><a href="#notice">通知公告</a><a href="#alumni">校友系统</a><a href="#messages">聊天记录</a><a href="#archive">学生档案</a><a href="#room">内部资料</a></div></nav>
+<nav class="nav"><div class="navin"><a href="#home">首页</a><a href="#news">校园新闻</a><a href="#notice">通知公告</a><a href="#alumni">校友系统</a><a href="#messages">聊天记录</a><a href="#archive">学生档案</a><a href="#room">内部资料</a><button class="exitbtn" onclick="exitSchool()">退出校园网</button></div></nav>
 <main class="wrap" id="home"><div class="notice">温馨提示：为保障校友信息安全，部分历史资料仅向校内人员开放。</div><div class="layout"><section>
 <div class="panel"><div class="pt">学校简介 <span class="muted">ABOUT US</span></div><div class="body">成祥高中创办于上世纪九十年代，是一所注重全面发展、坚持立德树人的普通高级中学。学校秉承“求真、求实、求新”的校训，记录每一位成祥学子的成长。</div></div>
 <div class="panel" id="news"><div class="pt">校园新闻 <span class="muted">CAMPUS NEWS</span></div><div class="body">
@@ -38,6 +61,28 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
 <div class="panel" id="room"><div class="pt">内部资料室 <span class="muted">STAFF ONLY</span></div><div class="body"><p class="muted">请输入内部资料访问编号。</p><input class="field" id="code" placeholder="访问编号"><button class="action" onclick="unlock()">验证身份</button><div id="roomResult" class="result hidden"></div></div></div>
 <div class="panel"><div class="pt">联系我们</div><div class="body muted">学校办公室：工作日 08:00—17:00<br>地址：成祥市育才路 18 号<br>邮编：000000</div></div>
 </aside></div></main>
+
+<div id="fakeDesktop" class="hidden">
+ <div class="desktopbar"><span>成祥高中 · 本地设备</span><span id="desktopClock">离线模式</span></div>
+ <div class="desktopicons">
+  <button class="appicon" onclick="openChatApp()"><span class="appglyph">✉</span><span>校友通讯录</span></button>
+  <button class="appicon" onclick="openRecoveredNote()"><span class="appglyph" style="background:linear-gradient(145deg,#b7a477,#65563a)">▤</span><span>未读备忘录</span></button>
+ </div>
+ <div class="desktopbottom"><span>桌面 / 用户：2016届校友</span><span>网络连接：未知</span></div>
+</div>
+<div id="chatApp" class="hidden">
+ <div class="chathead"><span>✉ 校友通讯录 <small>· 2016届高三（7）班</small></span><button onclick="closeChatApp()">返回桌面</button></div>
+ <div class="chatlayout"><aside class="chatpeople"><div class="person">林晓雨<br><small>你还记得那天吗？</small></div><div class="person">赵凯<br><small>账号已停用</small></div><div class="person">陈默<br><small>对方正在输入…</small></div><div class="person">未知号码<br><small>1条未读消息</small></div></aside>
+ <section class="chatcontent"><div class="chatmessages" id="desktopChatMessages">
+ <div class="chatmsg"><span class="chatstamp">林晓雨 · 2016/06/16 21:07</span>毕业照明天补拍，大家别迟到。</div>
+ <div class="chatmsg"><span class="chatstamp">赵凯 · 2016/06/16 21:08</span>不是今天已经拍过了吗？怎么还要拍？</div>
+ <div class="chatmsg"><span class="chatstamp">林晓雨 · 2016/06/16 21:09</span>老师说照片里人数不对。</div>
+ <div class="chatmsg"><span class="chatstamp">陈默 · 2016/06/16 21:10</span>我一直都在啊。你们为什么不记得我？</div>
+ <div class="chatmsg"><span class="chatstamp">赵凯 · 2016/06/16 21:11</span>谁把这个人拉进群的？</div>
+ <div class="chatmsg"><span class="chatstamp">未知号码 · 2027/01/01 23:17</span>你终于退出那个网站了。现在可以告诉你了。</div>
+ </div><div class="chatfoot"><input id="desktopChatInput" placeholder="输入消息…" onkeydown="if(event.key==='Enter')sendDesktopChat()"><button class="action" onclick="sendDesktopChat()">发送</button></div></section></div>
+</div>
+<div id="notePopup" class="hidden" style="position:fixed;z-index:102;inset:20% 8%;background:#fff;color:#27384a;padding:22px;border-radius:10px;box-shadow:0 15px 60px #0009;max-height:60vh;overflow:auto"><button class="action" onclick="$('notePopup').classList.add('hidden')">关闭</button><h3>未读备忘录</h3><p>如果你已经看见这条备忘录，说明你找到了桌面。</p><p>暗号不是毕业年份，也不是学号。想想那条消息出现的时间。</p><p>—— 陈默</p></div>
 <footer class="foot">成祥高中官方网站 · 本网站为虚构互动叙事作品，学校、人物及事件均为虚构。<br>© 成祥高中 CHENGXIANG HIGH SCHOOL</footer>
 <script>
 const $=id=>document.getElementById(id);let stage=Number(localStorage.cxStage||0),clues=JSON.parse(localStorage.cxClues||'[]'),visits=Number(localStorage.cxVisits||0)+1;localStorage.cxVisits=visits;
@@ -52,5 +97,11 @@ function send(){let t=$('msg').value.trim();if(!t)return;$('msg').value='';say('
 function recoverChat(){let k=$('chatKey').value.trim();$('recoveredChat').classList.remove('hidden');if(k==='0707'){$('recoveredChat').textContent='【恢复成功｜2016/06/17 00:07】\n陈默：如果明天照片里还是多一个人，就不要来学校找我。\n林晓雨：可是你现在就在我身后。\n陈默：不。你身后的是我。\n\n附件名：IMG_0617_43.jpg\n备注：照片拍摄者——你（学号尾号：0742）。';addClue('恢复群聊暗号');advance(2)}else $('recoveredChat').textContent='暗号错误。提示：旧教学楼的门牌号后四位？';}
 function lookup(){let q=$('search').value.trim();if(!q)return;$('archiveResult').textContent='未找到匹配记录。';if(/陈|20160742/.test(q)){$('archiveResult').textContent='姓名：陈默\n学号：20160742\n班级：高三（7）班\n档案状态：已注销 / 重新归档\n最后修改：2027-01-01 23:17\n照片采集日期：2027-01-01';addClue('陈默档案')}}
 function unlock(){let c=$('code').value.trim();$('roomResult').classList.remove('hidden');if(['20160742','0707','2016'].includes(c)){$('roomResult').textContent='【高三（7）班点名记录】\n应到：42\n实到：42\n毕业合影：43\n班主任手写批注：第43个座位不要再擦了。他每天都回来。';addClue('内部点名册');advance(2)}else $('roomResult').textContent='访问编号错误。'}
+
+function exitSchool(){document.querySelector('main').classList.add('hidden');document.querySelector('.hero').classList.add('hidden');document.querySelector('.top').classList.add('hidden');document.querySelector('.nav').classList.add('hidden');document.querySelector('.foot').classList.add('hidden');$('fakeDesktop').classList.remove('hidden');}
+function openChatApp(){$('chatApp').classList.remove('hidden');}
+function closeChatApp(){$('chatApp').classList.add('hidden');}
+function openRecoveredNote(){$('notePopup').classList.remove('hidden');}
+function sendDesktopChat(){let input=$('desktopChatInput'),t=input.value.trim();if(!t)return;input.value='';let box=$('desktopChatMessages');let me=document.createElement('div');me.className='chatmsg me';me.innerHTML='<span class="chatstamp">我 · 刚刚</span>';me.appendChild(document.createTextNode(t));box.appendChild(me);let reply='未知号码：别在这里打出那个名字。去看备忘录里的时间。';if(/0707|00:07/.test(t)){reply='未知号码：你还记得。旧教学楼的门牌号是0707。那晚最后一个离开教室的人，是你。';addClue('桌面聊天暗号')}else if(/陈默|20160742/.test(t)){reply='陈默：终于肯来找我了。你退出网站的时候，有没有回头看？';addClue('桌面发现陈默')}else if(/照片|43|窗户/.test(t)){reply='林晓雨：别数人头。那张照片里有一扇窗户是开着的，可拍照那天，所有窗户都锁了。';addClue('窗户线索')}setTimeout(()=>{let d=document.createElement('div');d.className='chatmsg';let stamp=document.createElement('span');stamp.className='chatstamp';stamp.textContent='未知号码 · 刚刚';d.appendChild(stamp);d.appendChild(document.createTextNode(reply));box.appendChild(d);box.scrollTop=box.scrollHeight;},350);box.scrollTop=box.scrollHeight;}
 render();if(visits>2&&stage===0)advance(1);
 </script></body></html>
