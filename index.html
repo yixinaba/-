@@ -50,7 +50,7 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
 </aside></div></main>
 
 <div id="fakeDesktop" class="hidden">
- <div class="desktopbar"><span>成祥高中 · 本地设备</span><span id="desktopClock">离线模式</span></div>
+ <div class="desktopbar"><span>成祥高中 · 本地设备</span><span id="desktopClock">离线模式</span><button class="exitbtn" onclick="returnSchool()">返回校园网</button></div>
  <div class="desktopicons">
   <button class="appicon" onclick="openChatApp()"><span class="appglyph">✉</span><span>校友通讯录</span></button>
   <button class="appicon" onclick="openRecoveredNote()"><span class="appglyph" style="background:linear-gradient(145deg,#b7a477,#65563a)">▤</span><span>未读备忘录</span></button>
@@ -83,6 +83,7 @@ function lookup(){let q=$('search').value.trim();if(!q)return;$('archiveResult')
 function unlock(){let c=$('code').value.trim();$('roomResult').classList.remove('hidden');if(['20160742','0707','2016'].includes(c)){$('roomResult').textContent='【高三（7）班点名记录】\n应到：42\n实到：42\n毕业合影：43\n班主任手写批注：第43个座位不要再擦了。他每天都回来。';addClue('内部点名册');advance(2)}else $('roomResult').textContent='访问编号错误。'}
 
 function exitSchool(){document.querySelector('main').classList.add('hidden');document.querySelector('.hero').classList.add('hidden');document.querySelector('.top').classList.add('hidden');document.querySelector('.nav').classList.add('hidden');document.querySelector('.foot').classList.add('hidden');$('fakeDesktop').classList.remove('hidden');}
+function returnSchool(){$('chatApp').classList.add('hidden');$('notePopup').classList.add('hidden');$('fakeDesktop').classList.add('hidden');document.querySelector('main').classList.remove('hidden');document.querySelector('.hero').classList.remove('hidden');document.querySelector('.top').classList.remove('hidden');document.querySelector('.nav').classList.remove('hidden');document.querySelector('.foot').classList.remove('hidden');}
 function openChatApp(){$('chatApp').classList.remove('hidden');}
 function closeChatApp(){$('chatApp').classList.add('hidden');}
 function openRecoveredNote(){$('notePopup').classList.remove('hidden');}
