@@ -66,7 +66,7 @@ body.deep{background:#080b0f;color:#c6cbd0}body.deep .top,body.deep .nav{backgro
    <button class="campusLoginSubmit" type="submit">登录校园网</button>
    <div id="campusLoginError" class="campusLoginError" aria-live="polite"></div>
   </form>
-  <div class="campusLoginFoot">内部网络 · 仅限授权用户访问<br>系统版本 CX-NET 3.2.16</div>
+  <div class="campusLoginFoot">学生账号：程宗玉2016 / 林晓雨2016<br>内部网络 · 系统版本 CX-NET 3.2.16</div>
  </div>
 </section>
 <div id="fakeDesktop" class="hidden">
@@ -104,7 +104,7 @@ function unlock(){let c=$('code').value.trim();$('roomResult').classList.remove(
 
 function openCampusLogin(){$('campusLogin').classList.remove('hidden');$('campusLoginError').textContent='';}
 function closeCampusLogin(){$('campusLogin').classList.add('hidden');}
-function submitCampusLogin(e){e.preventDefault();let account=$('campusAccount').value.trim(),password=$('campusPassword').value;if(!account||!password){$('campusLoginError').textContent='请输入校园账号和密码。';return;}if(account==='20160742'||account==='陈默'){advance(1);$('campusLoginError').textContent='身份记录已匹配。正在连接旧校内网络…';}else{$('campusLoginError').textContent='账号验证通过。正在连接校园网…';}setTimeout(()=>{closeCampusLogin();exitSchool();},650);}
+function submitCampusLogin(e){e.preventDefault();let account=$('campusAccount').value.trim(),password=$('campusPassword').value;if(!account||!password){$('campusLoginError').textContent='请输入校园账号和密码。';return;}const studentAccounts=['程宗玉2016','林晓雨2016'];if(!studentAccounts.includes(account)){$('campusLoginError').textContent='未查询到该学生账号，请核对账号名称。';return;}if(account==='林晓雨2016'){$('campusLoginError').textContent='账号验证通过。欢迎，林晓雨。正在连接校园网…';}else{$('campusLoginError').textContent='账号验证通过。欢迎，程宗玉。正在连接校园网…';advance(1);}setTimeout(()=>{closeCampusLogin();exitSchool();},650);}
 function exitSchool(){document.querySelector('main').classList.add('hidden');document.querySelector('.hero').classList.add('hidden');document.querySelector('.top').classList.add('hidden');document.querySelector('.nav').classList.add('hidden');document.querySelector('.foot').classList.add('hidden');$('fakeDesktop').classList.remove('hidden');}
 function returnSchool(){$('chatApp').classList.add('hidden');$('notePopup').classList.add('hidden');$('fakeDesktop').classList.add('hidden');document.querySelector('main').classList.remove('hidden');document.querySelector('.hero').classList.remove('hidden');document.querySelector('.top').classList.remove('hidden');document.querySelector('.nav').classList.remove('hidden');document.querySelector('.foot').classList.remove('hidden');}
 
